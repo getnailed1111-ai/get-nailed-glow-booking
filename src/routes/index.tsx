@@ -179,28 +179,27 @@ function Index() {
 
 function WhyUs() {
   return (
-    <section className="border-b border-border bg-background py-14 text-foreground md:py-20" aria-labelledby="why-heading">
-      <div className="mx-auto max-w-6xl px-5">
-        <Reveal className="mb-8 md:mb-10">
-          <p className="eyebrow text-muted-foreground">Why choose us</p>
-          <h2 id="why-heading" className="mt-4 font-display text-3xl leading-tight text-primary md:text-4xl">Clean is our <span className="font-serif italic">first luxury.</span></h2>
+    <section className="relative isolate overflow-hidden bg-deep text-primary-foreground" aria-labelledby="why-heading">
+      <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover object-[55%_center] lg:object-center" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-deep/20" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 bg-linear-to-b from-deep/85 to-transparent" />
+      <div className="relative mx-auto flex min-h-[740px] max-w-6xl flex-col px-5 py-12 md:py-16">
+        <Reveal className="max-w-xl">
+          <p className="eyebrow flex items-center gap-3 text-primary-foreground"><span className="h-px w-8 bg-accent" />Why choose us</p>
+          <h2 id="why-heading" className="mt-4 font-display text-4xl leading-tight md:text-5xl">Clean is our<br /><span className="font-serif italic">first luxury.</span></h2>
         </Reveal>
-        <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-          <Reveal>
-            <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="aspect-[16/11] w-full rounded-sm object-cover" />
-          </Reveal>
-          <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 md:gap-y-8">
+        <div className="h-24 shrink-0 md:h-32" aria-hidden="true" />
+        <ul className="mt-auto grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {WHY.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
-                <Icon className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 rounded-lg border border-primary-foreground/60 bg-background/80 p-5 text-foreground shadow-sm backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 hover:bg-background/90 motion-reduce:transition-none md:p-6">
+                <Icon className="mt-1 h-5 w-5 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
                 <div className="min-w-0">
                   <h3 className="font-serif text-xl leading-tight text-primary">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                  <p className="mt-2 text-sm font-normal leading-relaxed text-foreground/85">{text}</p>
                 </div>
               </li>
             ))}
-          </ul>
-        </div>
+        </ul>
       </div>
     </section>
   );
