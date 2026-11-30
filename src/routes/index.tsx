@@ -10,11 +10,12 @@ import floralNails from "@/assets/instagram-floral-nails.jpg.asset.json";
 import manicureCare from "@/assets/instagram-manicure-care.jpg.asset.json";
 import pedicureSoak from "@/assets/instagram-pedicure-soak.jpg.asset.json";
 import spaCare from "@/assets/instagram-spa-care.jpg.asset.json";
-import { Droplets, Leaf, Package, ShieldCheck, Sparkles, Wind } from "lucide-react";
+import { ChevronDown, Droplets, Leaf, Package, ShieldCheck, Sparkles, Wind } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { Reveal } from "@/components/site/Reveal";
 import { VisitGuide } from "@/components/site/VisitGuide";
+import { Button } from "@/components/ui/button";
 
 const WHY = [
   { icon: ShieldCheck, title: "Autoclave sterilized", text: "Metal tools are sterilized and opened from a sealed pouch in front of you." },
@@ -180,71 +181,56 @@ function Index() {
 
 function WhyUs() {
   const [active, setActive] = useState(0);
-  const cur = WHY[active] ?? WHY[0]!;
+  const cur = WHY[active];
+  if (!cur) return null;
   const ActiveIcon = cur.icon;
   return (
-    <section className="relative bg-background py-28 text-foreground">
-      <div className="relative mx-auto max-w-6xl px-5">
-        <Reveal className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
+    <section className="border-b border-border bg-background py-20 text-foreground md:py-24" aria-labelledby="why-heading">
+      <div className="mx-auto max-w-6xl px-5">
+        <Reveal className="mb-12 grid items-end gap-6 md:mb-14 md:grid-cols-[1.2fr_1fr] md:gap-20">
           <div>
-            <p className="eyebrow flex items-center gap-3 text-muted-foreground"><span className="h-px w-10 bg-primary" />Why choose us</p>
-            <h2 className="mt-6 font-display text-4xl leading-[1.05] tracking-[0.04em] text-primary md:text-6xl">Clean is our<br /><span className="font-serif italic text-accent-foreground">first</span> luxury</h2>
+            <p className="eyebrow text-muted-foreground">Why choose us</p>
+            <h2 id="why-heading" className="mt-5 font-display text-4xl leading-tight text-primary md:text-5xl">Clean is our<br /><span className="font-serif italic">first luxury.</span></h2>
           </div>
-          <p className="max-w-sm font-serif text-xl italic text-foreground/70">Your health comes before the polish. Every visit follows a strict hygiene ritual — so all you have to do is relax.</p>
+          <p className="max-w-md font-serif text-xl leading-relaxed text-muted-foreground">Your health comes before the polish. Every visit follows a strict hygiene ritual — so all you have to do is relax.</p>
         </Reveal>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
-          <Reveal className="relative">
-            <div className="group relative overflow-hidden">
-              <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105 lg:aspect-auto lg:h-[620px]" />
-              <div className="pointer-events-none absolute inset-4 border border-primary-foreground/40" />
-              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-deep via-deep/70 to-transparent p-8 pt-24">
-                <div key={active} className="flex items-start gap-5 animate-in fade-in slide-in-from-bottom-3 duration-500">
-                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground shadow-[0_0_40px_-5px_var(--accent)]"><ActiveIcon className="h-6 w-6" /></span>
-                  <div className="min-w-0">
-                    <p className="eyebrow text-accent">Promise {String(active + 1).padStart(2, "0")} / {String(WHY.length).padStart(2, "0")}</p>
-                    <p className="mt-1 font-display text-2xl tracking-[0.04em] md:text-3xl">{cur.title}</p>
-                  </div>
-                </div>
+        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <figure>
+              <div className="overflow-hidden">
+                <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="aspect-[4/3] w-full object-cover" />
               </div>
-            </div>
-            <div className="absolute -right-3 -top-3 hidden rotate-6 bg-deep px-5 py-4 text-center text-primary-foreground shadow-2xl md:block">
-              <span className="block font-display text-4xl text-accent">100%</span>
-              <span className="eyebrow text-[0.6rem] opacity-70">tools sterilized</span>
-            </div>
+              <figcaption className="mt-5 flex min-h-24 items-start gap-4 border-b border-border pb-5">
+                <span className="grid h-11 w-11 shrink-0 place-items-center bg-secondary text-primary"><ActiveIcon className="h-5 w-5" aria-hidden="true" /></span>
+                <div className="min-w-0">
+                  <p className="eyebrow text-muted-foreground">Care in every detail</p>
+                  <p className="mt-2 font-serif text-2xl leading-tight text-primary">{cur.title}</p>
+                </div>
+                <span className="ml-auto pt-1 text-xs tabular-nums text-muted-foreground">{String(active + 1).padStart(2, "0")} / 06</span>
+              </figcaption>
+            </figure>
           </Reveal>
 
-          <ul className="flex flex-col justify-center divide-y divide-border border-y border-border">
+          <div className="border-t border-border">
             {WHY.map(({ icon: Icon, title, text }, i) => {
               const on = i === active;
               return (
-                <li key={title}>
-                  <button type="button" onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)} aria-pressed={on}
-                    className="group relative grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-5 py-5 text-left outline-hidden focus-visible:ring-2 focus-visible:ring-accent">
-                    <span className={cn("absolute inset-y-0 left-0 w-0.5 bg-primary transition-transform duration-500 origin-top", on ? "scale-y-100" : "scale-y-0")} />
-                    <span className={cn("pl-4 font-display text-sm tabular-nums transition-colors", on ? "text-primary" : "text-muted-foreground")}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className="min-w-0">
-                      <span className={cn("block font-serif text-2xl transition-all duration-500", on ? "translate-x-1 text-primary" : "text-foreground/70 group-hover:text-foreground")}>{title}</span>
-                      <span className={cn("grid transition-all duration-500", on ? "grid-rows-[1fr] text-muted-foreground" : "grid-rows-[0fr] opacity-0")}>
-                        <span className="overflow-hidden"><span className="block pt-2 text-sm leading-relaxed">{text}</span></span>
-                      </span>
-                    </span>
-                    <span className={cn("grid h-11 w-11 place-items-center rounded-full border transition-all duration-500", on ? "rotate-0 border-primary bg-primary text-primary-foreground" : "-rotate-12 border-border text-primary")}><Icon className="h-5 w-5" /></span>
-                  </button>
-                </li>
+                <div key={title} className="border-b border-border">
+                  <Button type="button" variant="ghost" onClick={() => setActive(i)} aria-expanded={on} aria-controls={`why-detail-${i}`} id={`why-trigger-${i}`}
+                    className="group grid h-auto min-h-20 w-full grid-cols-[auto_minmax(0,1fr)_auto] gap-4 whitespace-normal rounded-none px-2 py-5 text-left shadow-none hover:bg-secondary/50">
+                    <Icon className={cn("h-5 w-5", on ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
+                    <span className={cn("font-serif text-xl font-normal sm:text-2xl", on ? "text-primary" : "text-foreground")}>{title}</span>
+                    <ChevronDown className={cn("h-4 w-4 text-muted-foreground motion-safe:transition-transform", on && "rotate-180")} aria-hidden="true" />
+                  </Button>
+                  <div id={`why-detail-${i}`} role="region" aria-labelledby={`why-trigger-${i}`} hidden={!on}>
+                    <p className="pb-6 pl-11 pr-8 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                  </div>
+                </div>
               );
             })}
-          </ul>
+          </div>
         </div>
-
-        <Reveal className="mt-16 grid grid-cols-2 gap-px border border-border bg-border md:grid-cols-4" delay={150}>
-          {[["Sealed", "tool pouches"], ["New", "files every guest"], ["Lined", "spa tubs"], ["Licensed", "nail artists"]].map(([a, b]) => (
-            <div key={a} className="bg-background px-6 py-8 text-center transition-colors hover:bg-secondary">
-              <span className="block font-display text-3xl tracking-[0.05em] text-primary">{a}</span>
-              <span className="eyebrow mt-2 block text-muted-foreground">{b}</span>
-            </div>
-          ))}
-        </Reveal>
       </div>
     </section>
   );
