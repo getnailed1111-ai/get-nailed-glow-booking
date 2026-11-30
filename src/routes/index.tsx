@@ -185,23 +185,23 @@ function WhyUs() {
   if (!cur) return null;
   const ActiveIcon = cur.icon;
   return (
-    <section className="border-b border-border bg-background py-20 text-foreground md:py-24" aria-labelledby="why-heading">
+    <section className="border-b border-border bg-background py-14 text-foreground md:py-24" aria-labelledby="why-heading">
       <div className="mx-auto max-w-6xl px-5">
-        <Reveal className="mb-12 grid items-end gap-6 md:mb-14 md:grid-cols-[1.2fr_1fr] md:gap-20">
+        <Reveal className="mb-7 grid items-end gap-4 md:mb-12 md:grid-cols-[1.2fr_1fr] md:gap-20">
           <div>
             <p className="eyebrow text-muted-foreground">Why choose us</p>
-            <h2 id="why-heading" className="mt-5 font-display text-4xl leading-tight text-primary md:text-5xl">Clean is our<br /><span className="font-serif italic">first luxury.</span></h2>
+            <h2 id="why-heading" className="mt-4 font-display text-4xl leading-tight text-primary md:mt-5 md:text-5xl">Clean is our<br /><span className="font-serif italic">first luxury.</span></h2>
           </div>
-          <p className="max-w-md font-serif text-xl leading-relaxed text-muted-foreground">Your health comes before the polish. Every visit follows a strict hygiene ritual — so all you have to do is relax.</p>
+          <p className="max-w-md font-serif text-lg leading-relaxed text-muted-foreground md:text-xl">Your health comes before the polish. Every visit follows a strict hygiene ritual — so all you have to do is relax.</p>
         </Reveal>
 
-        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-14">
           <Reveal>
             <figure>
-              <div className="overflow-hidden">
-                <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <div className="overflow-hidden rounded-sm">
+                <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="aspect-[16/11] w-full object-cover md:aspect-[4/3]" />
               </div>
-              <figcaption className="mt-5 flex min-h-24 items-start gap-4 border-b border-border pb-5">
+              <figcaption className="mt-5 hidden min-h-24 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4 border-b border-border pb-5 md:grid">
                 <span className="grid h-11 w-11 shrink-0 place-items-center bg-secondary text-primary"><ActiveIcon className="h-5 w-5" aria-hidden="true" /></span>
                 <div className="min-w-0">
                   <p className="eyebrow text-muted-foreground">Care in every detail</p>
@@ -216,15 +216,15 @@ function WhyUs() {
             {WHY.map(({ icon: Icon, title, text }, i) => {
               const on = i === active;
               return (
-                <div key={title} className="border-b border-border">
+                <div key={title} className={cn("border-b border-border motion-safe:transition-colors", on && "bg-secondary/45")}>
                   <Button type="button" variant="ghost" onClick={() => setActive(i)} aria-expanded={on} aria-controls={`why-detail-${i}`} id={`why-trigger-${i}`}
-                    className="group grid h-auto min-h-20 w-full grid-cols-[auto_minmax(0,1fr)_auto] gap-4 whitespace-normal rounded-none px-2 py-5 text-left shadow-none hover:bg-secondary/50">
-                    <Icon className={cn("h-5 w-5", on ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
-                    <span className={cn("font-serif text-xl font-normal sm:text-2xl", on ? "text-primary" : "text-foreground")}>{title}</span>
+                    className="group grid h-auto min-h-16 w-full grid-cols-[auto_minmax(0,1fr)_auto] gap-3 whitespace-normal rounded-none px-3 py-4 text-left shadow-none hover:bg-secondary/50 md:min-h-20 md:gap-4 md:px-4 md:py-5">
+                    <Icon className={cn("h-5 w-5 shrink-0", on ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
+                    <span className={cn("min-w-0 font-serif text-xl font-normal sm:text-2xl", on ? "text-primary" : "text-foreground")}>{title}</span>
                     <ChevronDown className={cn("h-4 w-4 text-muted-foreground motion-safe:transition-transform", on && "rotate-180")} aria-hidden="true" />
                   </Button>
                   <div id={`why-detail-${i}`} role="region" aria-labelledby={`why-trigger-${i}`} hidden={!on}>
-                    <p className="pb-6 pl-11 pr-8 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                    <p className="pb-5 pl-11 pr-6 text-sm leading-relaxed text-muted-foreground md:pb-6 md:pl-13 md:pr-8">{text}</p>
                   </div>
                 </div>
               );
