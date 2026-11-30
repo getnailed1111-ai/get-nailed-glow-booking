@@ -37,3 +37,4 @@ use the editor.
 - Only the owner signs in (/auth → /_authenticated/admin); no client accounts. First account to sign up becomes admin (trigger on auth.users). Clients are derived from bookings grouped by phone; "Visited" = status completed.
 - Booking slots come from src/lib/slots.ts (opening hours, SLOT_CAPACITY per time); server re-checks capacity on insert.
 - /book accepts ?service=<exact menu name> to preselect a service.
+- Imported social photos use CDN asset pointers and link to their source posts; this keeps media stable without a live social-feed dependency.

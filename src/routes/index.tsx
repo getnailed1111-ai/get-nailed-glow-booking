@@ -6,9 +6,10 @@ import { CURATED_REVIEWS, MENU, SALON } from "@/lib/site";
 import { Stars } from "@/components/site/Stars";
 import goldfoil from "@/assets/gallery-goldfoil.jpg";
 import hygiene from "@/assets/hygiene-branded.jpg";
-import nailart from "@/assets/gallery-nailart.jpg";
-import soak from "@/assets/gallery-soak.jpg";
-import manicure from "@/assets/gallery-manicure.jpg";
+import floralNails from "@/assets/instagram-floral-nails.jpg.asset.json";
+import manicureCare from "@/assets/instagram-manicure-care.jpg.asset.json";
+import pedicureSoak from "@/assets/instagram-pedicure-soak.jpg.asset.json";
+import spaCare from "@/assets/instagram-spa-care.jpg.asset.json";
 import { Droplets, Leaf, Package, ShieldCheck, Sparkles, Wind } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -32,11 +33,11 @@ const FLOAT = [
 ];
 
 const GALLERY = [
-  { src: nailart, alt: "Aqua floral nail art", span: "row-span-2" },
-  { src: goldfoil, alt: "Gold foil accent", span: "col-span-1" },
-  { src: soak, alt: "Petal pedicure soak", span: "col-span-1" },
-  { src: manicure, alt: "Deep teal gel manicure", span: "row-span-2" },
-  { src: pedicure, alt: "Our pedicure lounge", span: "col-span-2" },
+  { src: floralNails.url, alt: "Floral French-tip nail art at Get Nailed", span: "row-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/p/DIUoAZzvqrl/" },
+  { src: goldfoil, alt: "Gold foil accent", span: "col-span-1", href: SALON.facebookUrl },
+  { src: manicureCare.url, alt: "Manicure care at Get Nailed", span: "col-span-1", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DIhC-wnx7Xg/" },
+  { src: pedicureSoak.url, alt: "Relaxing pedicure soak at Get Nailed", span: "row-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DIhnyO7P6Xu/" },
+  { src: spaCare.url, alt: "Spa care at Get Nailed", span: "col-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DJhnuZAPXAW/" },
 ];
 
 export const Route = createFileRoute("/")({
@@ -111,15 +112,18 @@ function Index() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div><p className="eyebrow text-muted-foreground">Gallery</p><h2 className="mt-4 font-display text-4xl tracking-[0.05em] text-primary md:text-5xl">Our work</h2></div>
-            <a href={SALON.facebookUrl} target="_blank" rel="noreferrer" className="eyebrow text-primary underline-offset-8 hover:underline">More on Facebook →</a>
+            <div className="flex flex-wrap gap-6">
+              <a href={SALON.instagramUrl} target="_blank" rel="noreferrer" className="eyebrow text-primary underline-offset-8 hover:underline">Instagram →</a>
+              <a href={SALON.facebookUrl} target="_blank" rel="noreferrer" className="eyebrow text-primary underline-offset-8 hover:underline">Facebook →</a>
+            </div>
           </div>
           <div className="mt-10 grid auto-rows-[220px] grid-cols-2 gap-3 md:grid-cols-4">
             {GALLERY.map((g) => (
-              <figure key={g.alt} className={cn("group relative overflow-hidden ring-1 ring-border", g.span)}>
+              <a key={g.alt} href={g.href} target="_blank" rel="noreferrer" aria-label={`${g.alt} — view original post`} className={cn("group relative overflow-hidden ring-1 ring-border focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4", g.span)}>
                 <img src={g.src} alt={g.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 <div className="pointer-events-none absolute inset-3 border border-primary-foreground/0 transition-all duration-500 group-hover:inset-4 group-hover:border-primary-foreground/60" />
-                <figcaption className="eyebrow absolute inset-x-0 bottom-0 bg-linear-to-t from-deep/80 to-transparent p-4 text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100">{g.alt}</figcaption>
-              </figure>
+                <span className="eyebrow absolute inset-x-0 bottom-0 bg-linear-to-t from-deep/80 to-transparent p-4 text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{g.alt}</span>
+              </a>
             ))}
           </div>
         </div>

@@ -13,6 +13,7 @@ export const SALON = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Get+Nailed+Beauty+Spa+10417+S+Parker+Rd+Parker+CO",
   googleReviewUrl: "https://www.google.com/maps/search/?api=1&query=Get+Nailed+Beauty+Spa+Parker+CO",
   facebookUrl: "https://www.facebook.com/GETNAILEDllc",
+  instagramUrl: "https://www.instagram.com/get_nailed_beauty_spa/",
   yelpUrl: "https://www.yelp.com/search?find_desc=Get+Nailed+Beauty+Spa&find_loc=Parker%2C+CO",
 };
 

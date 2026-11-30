@@ -38,6 +38,10 @@ export function Footer() {
         <div>
           <Wordmark light />
           <p className="mt-6 max-w-xs font-serif text-lg italic opacity-80">Life is not perfect, but your nails can be.</p>
+          <div className="mt-6 flex gap-6">
+            <a href={SALON.instagramUrl} target="_blank" rel="noreferrer" className="eyebrow hover:text-accent">Instagram ↗</a>
+            <a href={SALON.facebookUrl} target="_blank" rel="noreferrer" className="eyebrow hover:text-accent">Facebook ↗</a>
+          </div>
         </div>
         <div>
           <p className="eyebrow text-accent">Visit</p>
