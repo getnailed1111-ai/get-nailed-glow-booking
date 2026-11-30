@@ -10,7 +10,7 @@ import floralNails from "@/assets/instagram-floral-nails.jpg.asset.json";
 import manicureCare from "@/assets/instagram-manicure-care.jpg.asset.json";
 import pedicureSoak from "@/assets/instagram-pedicure-soak.jpg.asset.json";
 import spaCare from "@/assets/instagram-spa-care.jpg.asset.json";
-import { Droplets, Leaf, Package, ShieldCheck, Sparkles, Wind } from "lucide-react";
+import { ArrowUpRight, Droplets, Leaf, Package, ShieldCheck, Sparkles, Wind } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/site/Reveal";
 import { VisitGuide } from "@/components/site/VisitGuide";
@@ -27,7 +27,7 @@ const WHY = [
 const TRUST = ["Hospital-grade sterilization", "Single-use files & buffers", "Disposable tub liners", "Organic scrubs & lotions", "CND & OPI products", "Licensed technicians", "Open 7 days"];
 
 const FLOAT = [
-  { name: "Cosmo Spa Pedicure", price: "$65", tag: "Signature", pos: "-right-6 top-[18%]" },
+  { name: "Cosmo Spa Pedicure", price: "$65", tag: "Signature", pos: "right-0 top-[18%] sm:-right-6" },
   { name: "Pamper Me Pedicure", price: "$60", tag: "Hot stone", pos: "-left-10 top-[42%] hidden sm:block" },
   { name: "Gel Manicure", price: "$40", tag: "Lasts weeks", pos: "-right-2 bottom-[12%]" },
 ];
@@ -39,6 +39,8 @@ const GALLERY = [
   { src: pedicureSoak.url, alt: "Relaxing pedicure soak at Get Nailed", span: "row-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DIhnyO7P6Xu/" },
   { src: spaCare.url, alt: "Spa care at Get Nailed", span: "col-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DJhnuZAPXAW/" },
 ];
+
+const RITUAL = ["Soak", "Shape", "Ritual", "Massage"];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -108,70 +110,103 @@ function Index() {
 
       <WhyUs />
 
-      <section className="bg-secondary py-24">
+      <section className="bg-secondary py-16 md:py-24" aria-labelledby="gallery-heading">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div><p className="eyebrow text-muted-foreground">Gallery</p><h2 className="mt-4 font-display text-4xl tracking-[0.05em] text-primary md:text-5xl">Our work</h2></div>
-            <div className="flex flex-wrap gap-6">
-              <a href={SALON.instagramUrl} target="_blank" rel="noreferrer" className="eyebrow text-primary underline-offset-8 hover:underline">Instagram →</a>
-              <a href={SALON.facebookUrl} target="_blank" rel="noreferrer" className="eyebrow text-primary underline-offset-8 hover:underline">Facebook →</a>
+          <Reveal className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 sm:flex sm:flex-wrap sm:justify-between">
+            <div className="min-w-0">
+              <p className="eyebrow text-muted-foreground">Gallery</p>
+              <h2 id="gallery-heading" className="mt-4 font-display text-3xl tracking-[0.05em] text-primary sm:text-4xl md:text-5xl">Our work</h2>
             </div>
-          </div>
-          <div className="mt-10 grid grid-flow-dense auto-rows-[220px] grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="flex shrink-0 flex-wrap items-center gap-2 sm:gap-3">
+              <a href={SALON.instagramUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center gap-2 border border-primary/25 px-4 py-2.5 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">Instagram<ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
+              <a href={SALON.facebookUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center gap-2 border border-primary/25 px-4 py-2.5 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">Facebook<ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
+            </div>
+          </Reveal>
+          <div className="mt-8 grid grid-flow-dense auto-rows-[150px] grid-cols-2 gap-2 sm:auto-rows-[210px] sm:gap-3 md:grid-cols-4 md:gap-4">
             {GALLERY.map((g) => (
-              <a key={g.alt} href={g.href} target="_blank" rel="noreferrer" aria-label={`${g.alt} — view original post`} className={cn("group relative overflow-hidden ring-1 ring-border focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4", g.span)}>
-                <img src={g.src} alt={g.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="pointer-events-none absolute inset-3 border border-primary-foreground/0 transition-all duration-500 group-hover:inset-4 group-hover:border-primary-foreground/60" />
-                <span className="eyebrow absolute inset-x-0 bottom-0 bg-linear-to-t from-deep/80 to-transparent p-4 text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{g.alt}</span>
+              <a key={g.alt} href={g.href} target="_blank" rel="noreferrer" aria-label={`${g.alt} — view original post`} className={cn("group relative overflow-hidden rounded-md ring-1 ring-border transition-shadow duration-500 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4", g.span)}>
+                <img src={g.src} alt={g.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-deep/80 via-deep/10 to-transparent" />
+                <div className="pointer-events-none absolute inset-2 border border-primary-foreground/0 transition-all duration-500 group-hover:inset-3 group-hover:border-primary-foreground/50" />
+                <span className="eyebrow absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-[0.58rem] leading-snug text-primary-foreground sm:p-4">
+                  <span className="line-clamp-2">{g.alt}</span>
+                  <span className="shrink-0 whitespace-nowrap opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">View ↗</span>
+                </span>
               </a>
             ))}
           </div>
+          <p className="eyebrow mt-5 text-muted-foreground md:hidden">Tap any photo to open the original post</p>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 md:grid-cols-2">
-        <Reveal className="group relative"><div className="absolute -inset-4 border border-accent/50 transition-all duration-700 group-hover:-inset-6" /><div className="relative overflow-hidden"><img src={pedicure} alt="Pedicure chairs and petal-filled basins in our teal spa room" width={1200} height={1408} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" /></div></Reveal>
-        <div>
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:gap-14 md:py-24" aria-labelledby="signature-heading">
+        <Reveal className="group relative"><div className="absolute -inset-2 border border-accent/50 transition-all duration-700 group-hover:-inset-4 md:-inset-4 md:group-hover:-inset-6" /><div className="relative overflow-hidden rounded-md"><img src={pedicure} alt="Pedicure chairs and petal-filled basins in our teal spa room" width={1200} height={1408} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" /></div></Reveal>
+        <div className="min-w-0">
           <p className="eyebrow text-muted-foreground">Signature ritual</p>
-          <h2 className="mt-4 font-display text-4xl tracking-[0.05em] text-primary md:text-5xl">Cosmo Spa Pedicure</h2>
-          <p className="mt-6 font-serif text-xl italic text-foreground/80">Choose Green Tea & Honey, Chamomile, Pearl or Onsen. Every spa pedicure includes a longer massage, hot towel wrap and hot stone massage.</p>
+          <h2 id="signature-heading" className="mt-4 font-display text-3xl tracking-[0.05em] text-primary sm:text-4xl md:text-5xl">Cosmo Spa Pedicure</h2>
+          <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80 md:text-xl">Choose Green Tea & Honey, Chamomile, Pearl or Onsen. Every spa pedicure includes a longer massage, hot towel wrap and hot stone massage.</p>
+          <ol className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
+            {RITUAL.map((step, i) => (
+              <li key={step} className="border-t border-border pt-3">
+                <span className="eyebrow text-[0.6rem] text-accent-foreground">{`0${i + 1}`}</span>
+                <span className="mt-1 block font-serif text-lg text-primary">{step}</span>
+              </li>
+            ))}
+          </ol>
           <ul className="mt-8 divide-y divide-border border-y border-border">
             {pedis.slice(0, 4).map((p) => (
               <li key={p.name}><Link to="/book" search={{ service: p.name }} className="group flex items-baseline justify-between gap-4 py-4 transition-colors hover:text-primary">
-                <span className="font-serif text-xl">{p.name}</span>
-                <span className="font-display text-xl text-primary"><span className="eyebrow mr-3 text-[0.6rem] text-accent-foreground opacity-0 transition-opacity group-hover:opacity-100">Book →</span>{p.price}</span>
+                <span className="font-serif text-lg md:text-xl">{p.name}</span>
+                <span className="font-display text-lg text-primary md:text-xl"><span className="eyebrow mr-3 text-[0.6rem] text-accent-foreground opacity-0 transition-opacity group-hover:opacity-100">Book →</span>{p.price}</span>
               </Link></li>
             ))}
           </ul>
-          <Link to="/menu" className="eyebrow mt-8 inline-block text-primary underline-offset-8 hover:underline">Full spa menu →</Link>
+          <Link to="/menu" className="eyebrow mt-8 inline-flex min-h-11 items-center text-primary underline-offset-8 hover:underline">Full spa menu →</Link>
         </div>
       </section>
 
-      <section className="bg-secondary py-24">
-        <div className="mx-auto max-w-6xl px-5 text-center">
-          <StarMark className="mx-auto h-12 w-12 text-primary" />
-          <h2 className="mt-6 font-display text-4xl tracking-[0.05em] text-primary">Loved in Parker</h2>
-          <div className="mt-12 grid gap-6 text-left md:grid-cols-3">
+      <section className="bg-secondary py-16 md:py-24" aria-labelledby="reviews-heading">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal className="text-center">
+            <StarMark className="mx-auto h-10 w-10 text-primary" />
+            <p className="eyebrow mt-6 text-muted-foreground">Reviews</p>
+            <h2 id="reviews-heading" className="mt-4 font-display text-3xl tracking-[0.05em] text-primary sm:text-4xl md:text-5xl">Loved in Parker</h2>
+            <p className="mx-auto mt-5 max-w-md font-serif text-lg italic text-muted-foreground">Kind words from guests who keep coming back.</p>
+          </Reveal>
+          <div className="mt-10 grid gap-4 text-left md:mt-14 md:grid-cols-3 md:gap-6">
             {CURATED_REVIEWS.map((r) => (
-              <figure key={r.author} className="group relative bg-card p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
-                <span className="absolute right-6 top-2 font-display text-7xl text-accent/40 transition-colors group-hover:text-accent">“</span>
+              <figure key={r.author} className="group relative flex h-full flex-col overflow-hidden rounded-lg bg-card p-6 shadow-sm ring-1 ring-border transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl md:p-8">
+                <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-6 font-display text-8xl text-accent/30 transition-colors duration-500 group-hover:text-accent/60">“</span>
                 <Stars value={r.rating} />
-                <blockquote className="mt-4 font-serif text-lg italic leading-relaxed">“{r.text}”</blockquote>
-                <figcaption className="eyebrow mt-6 text-muted-foreground">{r.author} · {r.source === "google" ? "Google" : "Yelp"}</figcaption>
+                <blockquote className="mt-4 font-serif text-lg italic leading-relaxed text-foreground/85">“{r.text}”</blockquote>
+                <figcaption className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4">
+                  <span className="eyebrow min-w-0 truncate text-muted-foreground">{r.author}</span>
+                  <span className="eyebrow shrink-0 border border-primary/25 px-3 py-1.5 text-primary">{r.source === "google" ? "Google" : "Yelp"}</span>
+                </figcaption>
               </figure>
             ))}
           </div>
-          <Link to="/reviews" className="eyebrow mt-10 inline-block text-primary underline-offset-8 hover:underline">Read all reviews →</Link>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Link to="/reviews" className="eyebrow inline-flex items-center gap-2 bg-primary px-7 py-3.5 text-primary-foreground transition-colors hover:bg-deep">Read all reviews</Link>
+            <a href={SALON.googleReviewUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center gap-2 border border-primary/25 px-7 py-3.5 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">Review us on Google<ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
+          </div>
         </div>
       </section>
 
       <VisitGuide />
 
-      <section className="mx-auto max-w-4xl px-5 py-24 text-center">
-        <p className="eyebrow text-muted-foreground">{SALON.address}</p>
-        <h2 className="mt-4 font-display text-4xl tracking-[0.05em] text-primary md:text-5xl">Reserve your moment</h2>
-        <p className="mx-auto mt-4 max-w-md font-serif text-xl italic text-foreground/80">Book online in under a minute. We'll confirm by phone.</p>
-        <Link to="/book" className="eyebrow mt-8 inline-block bg-primary px-10 py-4 text-primary-foreground transition-colors hover:bg-deep">Book now</Link>
+      <section className="px-5 py-16 md:py-24" aria-labelledby="cta-heading">
+        <Reveal className="relative mx-auto max-w-5xl overflow-hidden rounded-xl bg-deep px-6 py-14 text-center text-primary-foreground md:px-12 md:py-20">
+          <StarMark dot={false} className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 text-primary-foreground/[0.06] motion-safe:animate-[spin_120s_linear_infinite]" />
+          <StarMark className="relative mx-auto h-8 w-8 text-accent" />
+          <p className="eyebrow relative mt-6 text-primary-foreground/70">{SALON.address}</p>
+          <h2 id="cta-heading" className="relative mt-4 font-display text-3xl tracking-[0.05em] sm:text-4xl md:text-5xl">Reserve your moment</h2>
+          <p className="relative mx-auto mt-4 max-w-md font-serif text-lg italic text-primary-foreground/80 md:text-xl">Book online in under a minute. We'll confirm by phone.</p>
+          <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
+            <Link to="/book" className="eyebrow bg-accent px-9 py-4 text-accent-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-foreground">Book now</Link>
+            <a href={SALON.phoneHref} className="eyebrow inline-flex items-center gap-2 border border-primary-foreground/30 px-9 py-4 transition-colors hover:border-accent hover:text-accent">Call the salon</a>
+          </div>
+        </Reveal>
       </section>
     </>
   );

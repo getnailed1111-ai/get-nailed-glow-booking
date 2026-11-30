@@ -15,16 +15,16 @@ export function Header() {
         <Link to="/" aria-label="Get Nailed Beauty Spa home"><Wordmark /></Link>
         <nav className="hidden items-center gap-8 md:flex">
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="eyebrow text-foreground/70 transition-colors hover:text-primary" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>
+            <Link key={n.to} to={n.to} className="eyebrow inline-flex min-h-11 items-center text-foreground/70 transition-colors hover:text-primary" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>
               {n.label}
             </Link>
           ))}
         </nav>
-        <Link to="/book" className="eyebrow shrink-0 bg-primary px-5 py-3 text-primary-foreground transition-colors hover:bg-deep">Book now</Link>
+        <Link to="/book" className="eyebrow inline-flex min-h-11 shrink-0 items-center bg-primary px-5 text-primary-foreground transition-colors hover:bg-deep">Book now</Link>
       </div>
-      <nav className="flex justify-center gap-6 border-t border-border/60 py-2 md:hidden">
+      <nav className="flex justify-center gap-2 border-t border-border/60 md:hidden">
         {NAV.map((n) => (
-          <Link key={n.to} to={n.to} className="eyebrow text-foreground/70" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>{n.label}</Link>
+          <Link key={n.to} to={n.to} className="eyebrow inline-flex min-h-11 items-center px-3 text-foreground/70" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>{n.label}</Link>
         ))}
       </nav>
     </header>
@@ -38,16 +38,16 @@ export function Footer() {
         <div>
           <Wordmark light />
           <p className="mt-6 max-w-xs font-serif text-lg italic opacity-80">Life is not perfect, but your nails can be.</p>
-          <div className="mt-6 flex gap-6">
-            <a href={SALON.instagramUrl} target="_blank" rel="noreferrer" className="eyebrow hover:text-accent">Instagram ↗</a>
-            <a href={SALON.facebookUrl} target="_blank" rel="noreferrer" className="eyebrow hover:text-accent">Facebook ↗</a>
+          <div className="mt-6 flex flex-wrap gap-x-6">
+            <a href={SALON.instagramUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center hover:text-accent">Instagram ↗</a>
+            <a href={SALON.facebookUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center hover:text-accent">Facebook ↗</a>
           </div>
         </div>
         <div>
           <p className="eyebrow text-accent">Visit</p>
-          <a href={SALON.mapsUrl} target="_blank" rel="noreferrer" className="mt-4 block hover:text-accent">{SALON.address}</a>
-          <a href={SALON.phoneHref} className="mt-2 block hover:text-accent">{SALON.phone}</a>
-          <a href={`mailto:${SALON.email}`} className="mt-2 block break-all hover:text-accent">{SALON.email}</a>
+          <a href={SALON.mapsUrl} target="_blank" rel="noreferrer" className="mt-4 flex min-h-11 items-center hover:text-accent">{SALON.address}</a>
+          <a href={SALON.phoneHref} className="mt-2 flex min-h-11 items-center hover:text-accent">{SALON.phone}</a>
+          <a href={`mailto:${SALON.email}`} className="mt-2 flex min-h-11 items-center break-all hover:text-accent">{SALON.email}</a>
         </div>
         <div>
           <p className="eyebrow text-accent">Hours</p>
@@ -58,7 +58,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="eyebrow border-t border-primary-foreground/10 py-6 text-center opacity-60">© Get Nailed Beauty Spa · Parker, Colorado · <Link to="/admin" className="hover:text-accent">Owner</Link></p>
+      <p className="eyebrow border-t border-primary-foreground/10 py-6 text-center opacity-60">© Get Nailed Beauty Spa · Parker, Colorado · <Link to="/admin" className="inline-flex min-h-11 items-center px-1 hover:text-accent">Owner</Link></p>
     </footer>
   );
 }

@@ -13,7 +13,7 @@ export function VisitGuide() {
             <p className="eyebrow text-muted-foreground">A little peace of mind</p>
             <h2 id="questions-heading" className="mt-4 font-display text-4xl text-primary md:text-5xl">Before your visit</h2>
             <p className="mt-6 max-w-sm font-serif text-xl italic text-muted-foreground">Your inspiration, your ritual, your moment.</p>
-            <Button asChild variant="link" className="mt-6 h-auto px-0 text-primary">
+            <Button asChild variant="link" className="mt-6 h-auto min-h-11 px-0 text-primary">
               <a href={SALON.phoneHref}><Phone />Ask the salon</a>
             </Button>
           </div>
@@ -37,7 +37,7 @@ export function VisitGuide() {
               <MapPin className="h-6 w-6 text-primary" aria-hidden="true" />
               <h3 className="mt-4 font-serif text-2xl text-primary">Visit the spa</h3>
               <p className="mt-3 max-w-xs leading-relaxed text-muted-foreground">{SALON.address}</p>
-              <Button asChild className="mt-6 rounded-none">
+              <Button asChild className="mt-6 min-h-11 rounded-none">
                 <a href={SALON.mapsUrl} target="_blank" rel="noreferrer">Get directions<ArrowUpRight /></a>
               </Button>
             </div>
@@ -53,8 +53,8 @@ export function VisitGuide() {
             <div className="border-t border-primary/20 pt-6">
               <Phone className="h-6 w-6 text-primary" aria-hidden="true" />
               <h3 className="mt-4 font-serif text-2xl text-primary">Let's talk nails</h3>
-              <a href={SALON.phoneHref} className="mt-3 inline-block font-serif text-2xl text-primary underline-offset-4 hover:underline">{SALON.phone}</a>
-              <Button asChild variant="link" className="mt-3 h-auto max-w-full justify-start px-0">
+              <a href={SALON.phoneHref} className="mt-3 inline-flex min-h-11 items-center font-serif text-2xl text-primary underline-offset-4 hover:underline">{SALON.phone}</a>
+              <Button asChild variant="link" className="mt-3 h-auto min-h-11 max-w-full justify-start px-0">
                 <a href={`mailto:${SALON.email}`}><Mail /><span className="min-w-0 break-all whitespace-normal text-left">{SALON.email}</span></a>
               </Button>
             </div>
