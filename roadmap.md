@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add visitor questions and a practical hours, directions and contact section
 - [ ] Owner creates her account at /auth (first sign-up becomes admin)
 - [ ] Real manicure / kids / extras / waxing prices (waiting on owner)
 - [ ] Real featured Google & Yelp reviews + exact page links (waiting on owner)

@@ -75,3 +75,11 @@ export const MENU: { category: string; items: Service[] }[] = [
 
 export const ALL_SERVICES = MENU.flatMap((c) => c.items.map((i) => i.name));
 
+export const VISIT_FAQS = [
+  { question: "Which Cosmo Spa ritual can I choose?", answer: "Choose Green Tea & Honey, Chamomile, Pearl or Onsen. Our Cosmo Spa Pedicure includes a longer massage, hot towel wrap and hot stone massage." },
+  { question: "Can I bring a nail design I love?", answer: "Bring a photo of your inspiration and discuss the design with your technician. Call ahead for detailed art so we can discuss the time and price before your visit." },
+  { question: "What if I already have gel polish?", answer: "Gel removal is available on our menu. Let us know you have existing polish when arranging your appointment so we can plan your treatment." },
+  { question: "How can I change my appointment?", answer: `Call us at ${SALON.phone} to discuss a different day or time. For any cancellation questions, please speak with the salon directly.` },
+  { question: "What if I have sensitive skin or allergies?", answer: "Tell your technician about sensitivities before your treatment. If you have concerns about a product or ingredient, call the salon before your visit." },
+];
+

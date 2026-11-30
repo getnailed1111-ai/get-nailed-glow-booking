@@ -14,6 +14,7 @@ import { Droplets, Leaf, Package, ShieldCheck, Sparkles, Wind } from "lucide-rea
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { Reveal } from "@/components/site/Reveal";
+import { VisitGuide } from "@/components/site/VisitGuide";
 
 const WHY = [
   { icon: ShieldCheck, title: "Autoclave sterilized", text: "Metal tools are sterilized and opened from a sealed pouch in front of you." },
@@ -164,6 +165,8 @@ function Index() {
           <Link to="/reviews" className="eyebrow mt-10 inline-block text-primary underline-offset-8 hover:underline">Read all reviews →</Link>
         </div>
       </section>
+
+      <VisitGuide />
 
       <section className="mx-auto max-w-4xl px-5 py-24 text-center">
         <p className="eyebrow text-muted-foreground">{SALON.address}</p>

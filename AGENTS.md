@@ -38,3 +38,4 @@ use the editor.
 - Booking slots come from src/lib/slots.ts (opening hours, SLOT_CAPACITY per time); server re-checks capacity on insert.
 - /book accepts ?service=<exact menu name> to preselect a service.
 - Imported social photos use CDN asset pointers and link to their source posts; this keeps media stable without a live social-feed dependency.
+- Visitor information renders in VisitGuide using salon details and FAQs from site.ts; unconfirmed policies are referred to the salon rather than invented.
