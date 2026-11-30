@@ -54,7 +54,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="eyebrow border-t border-primary-foreground/10 py-6 text-center opacity-60">© Get Nailed Beauty Spa · Parker, Colorado</p>
+      <p className="eyebrow border-t border-primary-foreground/10 py-6 text-center opacity-60">© Get Nailed Beauty Spa · Parker, Colorado · <Link to="/admin" className="hover:text-accent">Owner</Link></p>
     </footer>
   );
 }

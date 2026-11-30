@@ -5,7 +5,7 @@ import { StarMark } from "@/components/site/Logo";
 import { CURATED_REVIEWS, MENU, SALON } from "@/lib/site";
 import { Stars } from "@/components/site/Stars";
 import goldfoil from "@/assets/gallery-goldfoil.jpg";
-import hygiene from "@/assets/gallery-hygiene.jpg";
+import hygiene from "@/assets/hygiene-branded.jpg";
 import nailart from "@/assets/gallery-nailart.jpg";
 import soak from "@/assets/gallery-soak.jpg";
 import manicure from "@/assets/gallery-manicure.jpg";
@@ -19,6 +19,12 @@ const WHY = [
   { icon: Leaf, title: "Organic products", text: "Organic scrubs, masks and lotions gentle on skin." },
   { icon: Wind, title: "Fresh, clean air", text: "Ventilated stations keep the salon calm and odor-free." },
   { icon: Sparkles, title: "Expert technicians", text: "Licensed, detail-obsessed artists who love what they do." },
+];
+
+const FLOAT = [
+  { name: "Cosmo Spa Pedicure", price: "$65", tag: "Signature", pos: "-right-6 top-[18%]" },
+  { name: "Pamper Me Pedicure", price: "$60", tag: "Hot stone", pos: "-left-10 top-[42%] hidden sm:block" },
+  { name: "Gel Manicure", price: "$40", tag: "Lasts weeks", pos: "-right-2 bottom-[12%]" },
 ];
 
 const GALLERY = [
@@ -48,7 +54,7 @@ function Index() {
   return (
     <>
       <section className="relative overflow-hidden bg-deep text-primary-foreground">
-        <StarMark className="pointer-events-none absolute -left-40 -top-40 h-[620px] w-[620px] text-primary-foreground/[0.04] motion-safe:animate-[spin_120s_linear_infinite]" />
+        <StarMark dot={false} className="pointer-events-none absolute -left-40 -top-40 h-[620px] w-[620px] text-primary-foreground/[0.04] motion-safe:animate-[spin_120s_linear_infinite]" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[1.05fr_1fr] md:py-28">
           <div>
             <p className="eyebrow flex items-center gap-3 text-accent"><span className="h-px w-10 bg-accent" />Beauty Spa · Parker, Colorado</p>
@@ -70,11 +76,15 @@ function Index() {
             <div className="absolute -inset-4 rounded-t-full border border-accent/40" />
             <img src={hero} alt="Hands with glossy aqua almond nails beside a teal petal bowl" width={1600} height={1104} fetchPriority="high" className="relative aspect-[4/5] w-full rounded-t-full object-cover" />
             <img src={goldfoil} alt="White almond nails with gold foil accent" width={960} height={960} className="absolute -bottom-8 -left-10 h-36 w-36 rounded-full border-4 border-deep object-cover md:h-44 md:w-44" />
-            <div className="absolute -right-4 top-1/3 bg-background px-5 py-4 text-foreground shadow-xl">
-              <p className="eyebrow text-muted-foreground">Signature</p>
-              <p className="font-serif text-lg">Cosmo Spa Pedicure</p>
-              <p className="font-display text-primary">$65</p>
-            </div>
+            {FLOAT.map((f, i) => (
+              <Link key={f.name} to="/book" search={{ service: f.name }} aria-label={`Book ${f.name}`}
+                className={cn("absolute z-10 bg-background/95 px-5 py-3 text-foreground shadow-xl backdrop-blur-sm transition-transform hover:scale-105 hover:bg-background motion-safe:animate-[float_6s_ease-in-out_infinite]", f.pos)}
+                style={{ animationDelay: `${i * 1.3}s` }}>
+                <span className="eyebrow block text-[0.6rem] text-muted-foreground">{f.tag}</span>
+                <span className="block font-serif text-lg leading-tight">{f.name}</span>
+                <span className="flex items-center justify-between gap-4 font-display text-primary">{f.price}<span className="eyebrow text-[0.55rem] text-accent-foreground">Book →</span></span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -87,17 +97,25 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 md:grid-cols-2">
-        <img src={hygiene} alt="Sealed sterilized tools, autoclave and fresh towels at our station" width={1200} height={912} loading="lazy" className="w-full object-cover" />
-        <div>
-          <p className="eyebrow text-muted-foreground">Why choose us</p>
-          <h2 className="mt-4 font-display text-4xl tracking-[0.05em] text-primary md:text-5xl">Clean is our first luxury</h2>
-          <p className="mt-6 font-serif text-xl italic text-foreground/80">Your health comes before the polish. Every visit follows a strict hygiene ritual — so all you have to do is relax.</p>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+      <section className="relative overflow-hidden bg-deep py-24 text-primary-foreground">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden="true">
+          <div className="grid h-full grid-cols-8 place-items-center gap-10 p-10">{Array.from({ length: 48 }, (_, i) => <StarMark key={i} className="h-10 w-10" />)}</div>
+        </div>
+        <div className="relative mx-auto max-w-6xl px-5">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow text-accent">Why choose us</p>
+            <h2 className="mt-4 font-display text-4xl tracking-[0.05em] md:text-6xl">Clean is our first luxury</h2>
+            <p className="mt-6 font-serif text-xl italic opacity-85">Your health comes before the polish. Every visit follows a strict hygiene ritual — so all you have to do is relax.</p>
+          </div>
+          <div className="relative mt-14">
+            <div className="absolute -inset-3 border border-accent/40 md:-inset-5" />
+            <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="relative w-full object-cover shadow-2xl" />
+          </div>
+          <ul className="mt-16 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {WHY.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-secondary text-primary"><Icon className="h-5 w-5" /></span>
-                <span className="min-w-0"><span className="block font-serif text-xl">{title}</span><span className="mt-1 block text-sm text-muted-foreground">{text}</span></span>
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-accent/50 text-accent"><Icon className="h-5 w-5" /></span>
+                <span className="min-w-0"><span className="block font-serif text-xl">{title}</span><span className="mt-1 block text-sm opacity-70">{text}</span></span>
               </li>
             ))}
           </ul>

@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 const ANGLES = [0, 40, 80, 120, 160, 200, 240, 280, 320];
 
-export function StarMark({ className }: { className?: string }) {
+export function StarMark({ className, dot = true }: { className?: string; dot?: boolean }) {
   return (
     <svg viewBox="-50 -50 100 100" className={cn("h-10 w-10", className)} aria-hidden="true">
       {ANGLES.map((a) => (
@@ -11,7 +11,7 @@ export function StarMark({ className }: { className?: string }) {
           <path d="M1.5,-16 L1.5,-32" stroke="var(--background)" strokeOpacity="0.35" strokeWidth="1" strokeLinecap="round" />
         </g>
       ))}
-      <circle r="3.6" className="fill-accent" />
+      {dot && <circle r="3.6" className="fill-accent" />}
     </svg>
   );
 }

@@ -23,15 +23,25 @@ export const Route = createFileRoute("/book")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>): { service?: string } =>
+    typeof search["service"] === "string" ? { service: search["service"] } : {},
   component: BookPage,
 });
+
+function findService(name?: string) {
+  if (!name) return null;
+  for (const c of MENU) { const s = c.items.find((i) => i.name === name); if (s) return { cat: c.category, s }; }
+  return null;
+}
 
 const STEPS = ["Service", "Day & time", "Your details"] as const;
 
 function BookPage() {
-  const [step, setStep] = useState(0);
-  const [cat, setCat] = useState(MENU[0]?.category ?? "");
-  const [service, setService] = useState<Service | null>(null);
+  const { service: preset } = Route.useSearch();
+  const initial = findService(preset);
+  const [step, setStep] = useState(initial ? 1 : 0);
+  const [cat, setCat] = useState(initial?.cat ?? MENU[0]?.category ?? "");
+  const [service, setService] = useState<Service | null>(initial?.s ?? null);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [info, setInfo] = useState({ name: "", phone: "", email: "", notes: "" });
