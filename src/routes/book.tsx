@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { ArrowRight, CalendarDays, Check, ChevronLeft, Clock3, Phone, Sparkles } from "lucide-react";
 import { createBooking, getFullSlots } from "@/lib/salon.functions";
@@ -49,6 +49,7 @@ function BookPage() {
   const [info, setInfo] = useState({ name: "", phone: "", email: "", notes: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
+  const bookingStarted = useRef(false);
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => setNow(new Date()), []);
   useEffect(() => {
@@ -73,7 +74,10 @@ function BookPage() {
   const save = useServerFn(createBooking);
   const m = useMutation({
     mutationFn: save,
-    onSuccess: () => setDone(true),
+    onSuccess: () => {
+      window.__lovableEvents?.track?.("project.booking_completed", { service_name: service?.name ?? "Unspecified" });
+      setDone(true);
+    },
     onError: (e) => { toast.error(e instanceof Error ? e.message : "Something went wrong"); void full.refetch(); },
   });
 
@@ -93,7 +97,7 @@ function BookPage() {
         <StarMark className="mx-auto h-16 w-16 text-primary motion-safe:animate-[spin_20s_linear_infinite]" />
         <h1 className="mt-6 font-display text-4xl text-primary">You're booked in</h1>
         <p className="mt-4 font-serif text-xl italic">Thank you, {info.name}. Your {service?.name} is requested for {prettyDate} at {time}. We'll call {info.phone} to confirm.</p>
-        <Button className="mt-8 min-h-12 px-8" onClick={() => { setDone(false); setStep(0); setService(null); setDate(""); setTime(""); }}>Book another</Button>
+        <Button className="mt-8 min-h-12 px-8" onClick={() => { bookingStarted.current = false; setDone(false); setStep(0); setService(null); setDate(""); setTime(""); }}>Book another</Button>
       </div>
     );
   }
@@ -130,7 +134,14 @@ function BookPage() {
               {MENU.find((c) => c.category === cat)?.items.map((s) => {
                 const sel = service?.name === s.name;
                 return (
-                  <Button variant="ghost" key={s.name} type="button" onClick={() => { setService(s); setStep(1); }} aria-pressed={sel} className={cn("group relative block h-full min-h-36 whitespace-normal rounded-sm border bg-card p-5 text-left font-normal transition-colors hover:border-primary hover:bg-secondary/40", sel ? "border-primary ring-1 ring-primary" : "border-border")}>
+                  <Button variant="ghost" key={s.name} type="button" onClick={() => {
+                    if (!bookingStarted.current) {
+                      bookingStarted.current = true;
+                      window.__lovableEvents?.track?.("project.booking_started", { service_name: s.name, entry_point: "service_picker" });
+                    }
+                    setService(s);
+                    setStep(1);
+                  }} aria-pressed={sel} className={cn("group relative block h-full min-h-36 whitespace-normal rounded-sm border bg-card p-5 text-left font-normal transition-colors hover:border-primary hover:bg-secondary/40", sel ? "border-primary ring-1 ring-primary" : "border-border")}>
                     <span className="flex items-start justify-between gap-3"><span className="font-serif text-xl">{s.name}</span><span className="shrink-0 text-base font-medium text-primary">{s.price}</span></span>
                     {s.note && <span className="mt-1 block text-sm text-muted-foreground">{s.note}</span>}
                     <span className="mt-4 flex items-center justify-between text-xs text-muted-foreground"><span className="inline-flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5" />{s.duration}</span><ArrowRight className="h-4 w-4" /></span>
@@ -149,7 +160,14 @@ function BookPage() {
               {days.map((d) => {
                 const iso = toISODate(d); const sel = iso === date;
                 return (
-                  <Button variant="ghost" key={iso} type="button" onClick={() => { setDate(iso); setTime(""); }} aria-pressed={sel} aria-label={d.toDateString()} className={cn("flex h-auto w-[72px] shrink-0 flex-col items-center gap-0 rounded-sm border px-2 py-4 font-normal transition-colors", sel ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary")}>
+                  <Button variant="ghost" key={iso} type="button" onClick={() => {
+                    if (!bookingStarted.current) {
+                      bookingStarted.current = true;
+                      window.__lovableEvents?.track?.("project.booking_started", { service_name: service?.name ?? "Unspecified", entry_point: "preselected_service" });
+                    }
+                    setDate(iso);
+                    setTime("");
+                  }} aria-pressed={sel} aria-label={d.toDateString()} className={cn("flex h-auto w-[72px] shrink-0 flex-col items-center gap-0 rounded-sm border px-2 py-4 font-normal transition-colors", sel ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary")}>
                     <span className="text-xs">{d.toLocaleDateString("en-US", { weekday: "short" })}</span>
                     <span className="mt-1 font-display text-2xl">{d.getDate()}</span>
                     <span className="text-xs opacity-70">{d.toLocaleDateString("en-US", { month: "short" })}</span>

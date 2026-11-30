@@ -101,7 +101,14 @@ function ReviewForm() {
   const save = useServerFn(addReview);
   const m = useMutation({
     mutationFn: save,
-    onSuccess: () => { setName(""); setComment(""); setRating(5); toast.success("Thank you for your review!"); qc.invalidateQueries({ queryKey: ["reviews"] }); },
+    onSuccess: () => {
+      window.__lovableEvents?.track?.("project.review_submitted", { rating });
+      setName("");
+      setComment("");
+      setRating(5);
+      toast.success("Thank you for your review!");
+      qc.invalidateQueries({ queryKey: ["reviews"] });
+    },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Something went wrong"),
   });
   function submit(e: FormEvent) {

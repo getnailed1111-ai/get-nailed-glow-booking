@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight, Clock3, Sparkles } from "lucide-react";
 import { MENU, PEDICURE_INCLUDES, SALON } from "@/lib/site";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,13 @@ export const Route = createFileRoute("/menu")({
 });
 
 function MenuPage() {
+  const menuViewed = useRef(false);
+  useEffect(() => {
+    if (menuViewed.current) return;
+    menuViewed.current = true;
+    window.__lovableEvents?.track?.("project.menu_viewed");
+  }, []);
+
   return (
     <>
       <section className="relative isolate overflow-hidden">

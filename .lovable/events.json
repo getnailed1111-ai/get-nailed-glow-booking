@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.booking_completed": {
+      "event_schema_version": 1,
+      "description": "A visitor successfully submitted an online booking request.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "service_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "service_name"
+        ],
+        "type": "object"
+      }
+    },
+    "project.booking_started": {
+      "event_schema_version": 1,
+      "description": "A visitor began a booking by choosing a service, or a day after arriving with a service preselected.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "entry_point": {
+            "enum": [
+              "service_picker",
+              "preselected_service"
+            ],
+            "type": "string"
+          },
+          "service_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "service_name",
+          "entry_point"
+        ],
+        "type": "object"
+      }
+    },
+    "project.menu_viewed": {
+      "event_schema_version": 1,
+      "description": "A visitor opened the full spa menu page.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.review_submitted": {
+      "event_schema_version": 1,
+      "description": "A visitor successfully submitted a review on the salon website.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "rating": {
+            "maximum": 5,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rating"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

@@ -9,3 +9,4 @@
 - [x] Add real Instagram photos and profile links
 - [ ] Original high-resolution salon photos for the main photo and hygiene section (waiting on owner)
 - [x] Polish every home page section: gallery, reviews, signature ritual, visit info, closing CTA
+- [x] Track booking starts, completed bookings, menu views and review submissions
