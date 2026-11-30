@@ -36,7 +36,7 @@ const GALLERY = [
   { src: floralNails.url, alt: "Floral French-tip nail art at Get Nailed", span: "row-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/p/DIUoAZzvqrl/" },
   { src: goldfoil, alt: "Gold foil accent", span: "col-span-1", href: SALON.facebookUrl },
   { src: manicureCare.url, alt: "Manicure care at Get Nailed", span: "col-span-1", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DIhC-wnx7Xg/" },
-  { src: pedicureSoak.url, alt: "Relaxing pedicure soak at Get Nailed", span: "row-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DIhnyO7P6Xu/" },
+  { src: pedicureSoak.url, alt: "Relaxing pedicure soak at Get Nailed", span: "col-span-2 md:col-span-1 md:row-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DIhnyO7P6Xu/" },
   { src: spaCare.url, alt: "Spa care at Get Nailed", span: "col-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DJhnuZAPXAW/" },
 ];
 
@@ -62,18 +62,18 @@ function Index() {
     <>
       <section className="relative overflow-hidden bg-deep text-primary-foreground">
         <StarMark dot={false} className="pointer-events-none absolute -left-40 -top-40 h-[620px] w-[620px] text-primary-foreground/[0.04] motion-safe:animate-[spin_120s_linear_infinite]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[1.05fr_1fr] md:py-28">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1.05fr_1fr] md:gap-12 md:py-28">
           <div>
             <p className="eyebrow flex items-center gap-3 text-accent"><span className="h-px w-10 bg-accent" />Beauty Spa · Parker, Colorado</p>
-            <h1 className="mt-8 font-display text-5xl leading-[1.02] tracking-[0.04em] md:text-7xl">
+            <h1 className="mt-6 font-display text-[2.75rem] leading-[1.02] tracking-[0.04em] sm:text-5xl md:mt-8 md:text-7xl">
               Where nails<br />become <span className="font-serif italic text-accent">art</span>
             </h1>
-            <p className="mt-8 max-w-md font-serif text-xl italic leading-relaxed opacity-85">A chic, spotless sanctuary for hands and feet — sterilized tools, organic rituals and quiet luxury in every detail.</p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/book" className="eyebrow bg-accent px-8 py-4 text-accent-foreground shadow-[0_10px_40px_-10px_var(--accent)] transition-all hover:-translate-y-0.5 hover:bg-primary-foreground">Book an appointment</Link>
-              <Link to="/menu" className="eyebrow border border-primary-foreground/30 px-8 py-4 transition-colors hover:border-accent hover:text-accent">Explore the menu</Link>
+            <p className="mt-6 max-w-md font-serif text-lg italic leading-relaxed opacity-85 sm:text-xl md:mt-8">A chic, spotless sanctuary for hands and feet — sterilized tools, organic rituals and quiet luxury in every detail.</p>
+            <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:gap-4 md:mt-10">
+              <Link to="/book" className="eyebrow inline-flex min-h-12 items-center justify-center bg-accent px-8 py-3.5 text-accent-foreground shadow-[0_10px_40px_-10px_var(--accent)] transition-all hover:-translate-y-0.5 hover:bg-primary-foreground">Book an appointment</Link>
+              <Link to="/menu" className="eyebrow inline-flex min-h-12 items-center justify-center border border-primary-foreground/30 px-8 py-3.5 transition-colors hover:border-accent hover:text-accent">Explore the menu</Link>
             </div>
-            <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-primary-foreground/15 pt-8">
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-primary-foreground/15 pt-6 sm:gap-6 md:mt-14 md:pt-8">
               <div><dt className="eyebrow opacity-60">Rating</dt><dd className="mt-2 font-display text-3xl">4.9★</dd></div>
               <div><dt className="eyebrow opacity-60">Tools</dt><dd className="mt-2 font-display text-3xl">100%</dd><dd className="text-xs opacity-60">sterilized</dd></div>
               <div><dt className="eyebrow opacity-60">Open</dt><dd className="mt-2 font-display text-3xl">7</dd><dd className="text-xs opacity-60">days a week</dd></div>
@@ -112,14 +112,14 @@ function Index() {
 
       <section className="bg-secondary py-16 md:py-24" aria-labelledby="gallery-heading">
         <div className="mx-auto max-w-6xl px-5">
-          <Reveal className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 sm:flex sm:flex-wrap sm:justify-between">
+          <Reveal className="grid grid-cols-1 gap-5 sm:flex sm:flex-wrap sm:items-end sm:justify-between">
             <div className="min-w-0">
               <p className="eyebrow text-muted-foreground">Gallery</p>
               <h2 id="gallery-heading" className="mt-4 font-display text-3xl tracking-[0.05em] text-primary sm:text-4xl md:text-5xl">Our work</h2>
             </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-2 sm:gap-3">
-              <a href={SALON.instagramUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center gap-2 border border-primary/25 px-4 py-2.5 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">Instagram<ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
-              <a href={SALON.facebookUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center gap-2 border border-primary/25 px-4 py-2.5 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">Facebook<ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
+            <div className="grid w-full shrink-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center sm:gap-3">
+              <a href={SALON.instagramUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center justify-center gap-2 border border-primary/25 px-3 py-2.5 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground sm:px-4">Instagram<ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
+              <a href={SALON.facebookUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center justify-center gap-2 border border-primary/25 px-3 py-2.5 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground sm:px-4">Facebook<ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
             </div>
           </Reveal>
           <div className="mt-8 grid grid-flow-dense auto-rows-[150px] grid-cols-2 gap-2 sm:auto-rows-[210px] sm:gap-3 md:grid-cols-4 md:gap-4">
@@ -186,9 +186,9 @@ function Index() {
               </figure>
             ))}
           </div>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Link to="/reviews" className="eyebrow inline-flex items-center gap-2 bg-primary px-7 py-3.5 text-primary-foreground transition-colors hover:bg-deep">Read all reviews</Link>
-            <a href={SALON.googleReviewUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center gap-2 border border-primary/25 px-7 py-3.5 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">Review us on Google<ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
+          <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
+            <Link to="/reviews" className="eyebrow inline-flex min-h-12 items-center justify-center gap-2 bg-primary px-7 py-3.5 text-primary-foreground transition-colors hover:bg-deep">Read all reviews</Link>
+            <a href={SALON.googleReviewUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-12 items-center justify-center gap-2 border border-primary/25 px-7 py-3.5 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">Review us on Google<ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
           </div>
         </div>
       </section>
@@ -202,9 +202,9 @@ function Index() {
           <p className="eyebrow relative mt-6 text-primary-foreground/70">{SALON.address}</p>
           <h2 id="cta-heading" className="relative mt-4 font-display text-3xl tracking-[0.05em] sm:text-4xl md:text-5xl">Reserve your moment</h2>
           <p className="relative mx-auto mt-4 max-w-md font-serif text-lg italic text-primary-foreground/80 md:text-xl">Book online in under a minute. We'll confirm by phone.</p>
-          <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link to="/book" className="eyebrow bg-accent px-9 py-4 text-accent-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-foreground">Book now</Link>
-            <a href={SALON.phoneHref} className="eyebrow inline-flex items-center gap-2 border border-primary-foreground/30 px-9 py-4 transition-colors hover:border-accent hover:text-accent">Call the salon</a>
+          <div className="relative mt-9 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
+            <Link to="/book" className="eyebrow inline-flex min-h-12 items-center justify-center bg-accent px-9 py-3.5 text-accent-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-foreground">Book now</Link>
+            <a href={SALON.phoneHref} className="eyebrow inline-flex min-h-12 items-center justify-center gap-2 border border-primary-foreground/30 px-9 py-3.5 transition-colors hover:border-accent hover:text-accent">Call the salon</a>
           </div>
         </Reveal>
       </section>

@@ -73,7 +73,7 @@ function MenuPage() {
       </div>
       <section className="border-t border-border bg-secondary/60">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
-          <div><h2 className="font-serif text-3xl text-primary">Your next little luxury.</h2><p className="mt-2 text-sm text-muted-foreground">Have a question? Call <a href={SALON.phoneHref} className="underline underline-offset-4">{SALON.phone}</a>.</p></div>
+          <div><h2 className="font-serif text-3xl text-primary">Your next little luxury.</h2><p className="mt-2 text-sm text-muted-foreground">Have a question? Call <a href={SALON.phoneHref} className="inline-flex min-h-11 items-center underline underline-offset-4">{SALON.phone}</a>.</p></div>
           <Button asChild className="h-12 rounded-sm px-7"><Link to="/book">Book an appointment <ArrowRight /></Link></Button>
         </div>
       </section>

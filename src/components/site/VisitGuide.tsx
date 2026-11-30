@@ -7,7 +7,7 @@ import { Reveal } from "./Reveal";
 export function VisitGuide() {
   return (
     <>
-      <section className="border-b border-border bg-background py-20 md:py-24" aria-labelledby="questions-heading">
+      <section className="border-b border-border bg-background py-16 md:py-24" aria-labelledby="questions-heading">
         <Reveal className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
           <div>
             <p className="eyebrow text-muted-foreground">A little peace of mind</p>
@@ -28,7 +28,7 @@ export function VisitGuide() {
         </Reveal>
       </section>
 
-      <section className="bg-secondary py-20 md:py-24" aria-labelledby="visit-heading">
+      <section className="bg-secondary py-16 md:py-24" aria-labelledby="visit-heading">
         <Reveal className="mx-auto max-w-6xl px-5">
           <p className="eyebrow text-muted-foreground">Parker, Colorado</p>
           <h2 id="visit-heading" className="mt-4 font-display text-4xl text-primary md:text-5xl">Find your way to us</h2>

@@ -11,8 +11,8 @@ const NAV = [
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 md:flex md:justify-between">
-        <Link to="/" aria-label="Get Nailed Beauty Spa home"><Wordmark /></Link>
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-5 sm:py-4 md:flex md:justify-between">
+        <Link to="/" aria-label="Get Nailed Beauty Spa home" className="inline-flex min-h-11 items-center"><Wordmark /></Link>
         <nav className="hidden items-center gap-8 md:flex">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className="eyebrow inline-flex min-h-11 items-center text-foreground/70 transition-colors hover:text-primary" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>
@@ -20,7 +20,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link to="/book" className="eyebrow inline-flex min-h-11 shrink-0 items-center bg-primary px-5 text-primary-foreground transition-colors hover:bg-deep">Book now</Link>
+        <Link to="/book" className="eyebrow inline-flex min-h-11 shrink-0 items-center justify-center bg-primary px-3 text-primary-foreground transition-colors hover:bg-deep sm:px-5">Book now</Link>
       </div>
       <nav className="flex justify-center gap-2 border-t border-border/60 md:hidden">
         {NAV.map((n) => (

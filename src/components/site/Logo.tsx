@@ -18,11 +18,11 @@ export function StarMark({ className, dot = true }: { className?: string; dot?: 
 
 export function Wordmark({ className, light }: { className?: string; light?: boolean }) {
   return (
-    <span className={cn("flex items-center gap-3", light ? "text-primary-foreground" : "text-primary", className)}>
-      <StarMark className="h-9 w-9 shrink-0" />
-      <span className="leading-none">
-        <span className="block font-display text-xl tracking-[0.32em]">GET NAILED</span>
-        <span className="mt-1 block font-serif text-sm italic opacity-80">Beauty Spa · Parker</span>
+    <span className={cn("flex items-center gap-2 sm:gap-3", light ? "text-primary-foreground" : "text-primary", className)}>
+      <StarMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+      <span className="whitespace-nowrap leading-none">
+        <span className="block font-display text-base tracking-[0.24em] sm:text-xl sm:tracking-[0.32em]">GET NAILED</span>
+        <span className="mt-1 block font-serif text-xs italic opacity-80 sm:text-sm">Beauty Spa · Parker</span>
       </span>
     </span>
   );
