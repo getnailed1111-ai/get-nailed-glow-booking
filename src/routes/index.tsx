@@ -176,16 +176,14 @@ function WhyUs() {
   const cur = WHY[active] ?? WHY[0]!;
   const ActiveIcon = cur.icon;
   return (
-    <section className="relative overflow-hidden bg-deep py-28 text-primary-foreground">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,color-mix(in_oklab,var(--accent)_22%,transparent),transparent_60%)]" aria-hidden="true" />
-      <StarMark dot={false} className="pointer-events-none absolute -bottom-48 -right-48 h-[560px] w-[560px] text-primary-foreground/[0.04] motion-safe:animate-[spin_160s_linear_infinite]" />
+    <section className="relative bg-background py-28 text-foreground">
       <div className="relative mx-auto max-w-6xl px-5">
         <Reveal className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
           <div>
-            <p className="eyebrow flex items-center gap-3 text-accent"><span className="h-px w-10 bg-accent" />Why choose us</p>
-            <h2 className="mt-6 font-display text-4xl leading-[1.05] tracking-[0.04em] md:text-6xl">Clean is our<br /><span className="font-serif italic text-accent">first</span> luxury</h2>
+            <p className="eyebrow flex items-center gap-3 text-muted-foreground"><span className="h-px w-10 bg-primary" />Why choose us</p>
+            <h2 className="mt-6 font-display text-4xl leading-[1.05] tracking-[0.04em] text-primary md:text-6xl">Clean is our<br /><span className="font-serif italic text-accent-foreground">first</span> luxury</h2>
           </div>
-          <p className="max-w-sm font-serif text-xl italic opacity-80">Your health comes before the polish. Every visit follows a strict hygiene ritual — so all you have to do is relax.</p>
+          <p className="max-w-sm font-serif text-xl italic text-foreground/70">Your health comes before the polish. Every visit follows a strict hygiene ritual — so all you have to do is relax.</p>
         </Reveal>
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
@@ -203,28 +201,28 @@ function WhyUs() {
                 </div>
               </div>
             </div>
-            <div className="absolute -right-3 -top-3 hidden rotate-6 bg-background px-5 py-4 text-center text-foreground shadow-2xl md:block">
-              <span className="block font-display text-4xl text-primary">100%</span>
-              <span className="eyebrow text-[0.6rem] text-muted-foreground">tools sterilized</span>
+            <div className="absolute -right-3 -top-3 hidden rotate-6 bg-deep px-5 py-4 text-center text-primary-foreground shadow-2xl md:block">
+              <span className="block font-display text-4xl text-accent">100%</span>
+              <span className="eyebrow text-[0.6rem] opacity-70">tools sterilized</span>
             </div>
           </Reveal>
 
-          <ul className="flex flex-col justify-center divide-y divide-primary-foreground/10 border-y border-primary-foreground/10">
+          <ul className="flex flex-col justify-center divide-y divide-border border-y border-border">
             {WHY.map(({ icon: Icon, title, text }, i) => {
               const on = i === active;
               return (
                 <li key={title}>
                   <button type="button" onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)} aria-pressed={on}
                     className="group relative grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-5 py-5 text-left outline-hidden focus-visible:ring-2 focus-visible:ring-accent">
-                    <span className={cn("absolute inset-y-0 left-0 w-0.5 bg-accent transition-transform duration-500 origin-top", on ? "scale-y-100" : "scale-y-0")} />
-                    <span className={cn("pl-4 font-display text-sm tabular-nums transition-colors", on ? "text-accent" : "opacity-40")}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={cn("absolute inset-y-0 left-0 w-0.5 bg-primary transition-transform duration-500 origin-top", on ? "scale-y-100" : "scale-y-0")} />
+                    <span className={cn("pl-4 font-display text-sm tabular-nums transition-colors", on ? "text-primary" : "text-muted-foreground")}>{String(i + 1).padStart(2, "0")}</span>
                     <span className="min-w-0">
-                      <span className={cn("block font-serif text-2xl transition-all duration-500", on ? "translate-x-1 text-primary-foreground" : "opacity-70 group-hover:opacity-100")}>{title}</span>
-                      <span className={cn("grid transition-all duration-500", on ? "grid-rows-[1fr] opacity-80" : "grid-rows-[0fr] opacity-0")}>
+                      <span className={cn("block font-serif text-2xl transition-all duration-500", on ? "translate-x-1 text-primary" : "text-foreground/70 group-hover:text-foreground")}>{title}</span>
+                      <span className={cn("grid transition-all duration-500", on ? "grid-rows-[1fr] text-muted-foreground" : "grid-rows-[0fr] opacity-0")}>
                         <span className="overflow-hidden"><span className="block pt-2 text-sm leading-relaxed">{text}</span></span>
                       </span>
                     </span>
-                    <span className={cn("grid h-11 w-11 place-items-center rounded-full border transition-all duration-500", on ? "rotate-0 border-accent bg-accent text-accent-foreground" : "-rotate-12 border-primary-foreground/25 text-accent")}><Icon className="h-5 w-5" /></span>
+                    <span className={cn("grid h-11 w-11 place-items-center rounded-full border transition-all duration-500", on ? "rotate-0 border-primary bg-primary text-primary-foreground" : "-rotate-12 border-border text-primary")}><Icon className="h-5 w-5" /></span>
                   </button>
                 </li>
               );
@@ -232,11 +230,11 @@ function WhyUs() {
           </ul>
         </div>
 
-        <Reveal className="mt-16 grid grid-cols-2 gap-px bg-primary-foreground/10 md:grid-cols-4" delay={150}>
+        <Reveal className="mt-16 grid grid-cols-2 gap-px border border-border bg-border md:grid-cols-4" delay={150}>
           {[["Sealed", "tool pouches"], ["New", "files every guest"], ["Lined", "spa tubs"], ["Licensed", "nail artists"]].map(([a, b]) => (
-            <div key={a} className="bg-deep px-6 py-8 text-center transition-colors hover:bg-primary/40">
-              <span className="block font-display text-3xl tracking-[0.05em] text-accent">{a}</span>
-              <span className="eyebrow mt-2 block opacity-60">{b}</span>
+            <div key={a} className="bg-background px-6 py-8 text-center transition-colors hover:bg-secondary">
+              <span className="block font-display text-3xl tracking-[0.05em] text-primary">{a}</span>
+              <span className="eyebrow mt-2 block text-muted-foreground">{b}</span>
             </div>
           ))}
         </Reveal>
