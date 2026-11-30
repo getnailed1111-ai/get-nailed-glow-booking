@@ -8,6 +8,27 @@
       "when": 1796034891718,
       "tag": "0000_bookings_and_reviews",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796035307209,
+      "tag": "0001_booked_times_lookup",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796035508022,
+      "tag": "0002_admin_and_members",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796035547691,
+      "tag": "0003_admin_insert_visits",
+      "breakpoints": true
     }
   ]
 }

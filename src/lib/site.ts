@@ -12,6 +12,7 @@ export const SALON = {
   ],
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Get+Nailed+Beauty+Spa+10417+S+Parker+Rd+Parker+CO",
   googleReviewUrl: "https://www.google.com/maps/search/?api=1&query=Get+Nailed+Beauty+Spa+Parker+CO",
+  facebookUrl: "https://www.facebook.com/GETNAILEDllc",
   yelpUrl: "https://www.yelp.com/search?find_desc=Get+Nailed+Beauty+Spa&find_loc=Parker%2C+CO",
 };
 
@@ -73,4 +74,3 @@ export const MENU: { category: string; items: Service[] }[] = [
 
 export const ALL_SERVICES = MENU.flatMap((c) => c.items.map((i) => i.name));
 
-export const TIMES = ["9:30am","10:00am","10:30am","11:00am","11:30am","12:00pm","12:30pm","1:00pm","1:30pm","2:00pm","2:30pm","3:00pm","3:30pm","4:00pm","4:30pm","5:00pm","5:30pm","6:00pm"];
