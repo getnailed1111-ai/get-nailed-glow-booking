@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Salon content (contact, hours, menu, featured reviews) lives in src/lib/site.ts — single source for all pages.
+- Bookings/reviews are written via server functions (src/lib/salon.functions.ts) using the publishable client + narrow anon RLS; bookings are insert-only from the web.
+- Google/Yelp reviews are curated in site.ts plus outbound links, not live API feeds (owner's choice).
+- Brand: 9-nail star mark (src/components/site/Logo.tsx), teal tokens in styles.css; no hard-coded colors.
