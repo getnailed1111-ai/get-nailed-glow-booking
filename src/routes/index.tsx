@@ -10,12 +10,10 @@ import floralNails from "@/assets/instagram-floral-nails.jpg.asset.json";
 import manicureCare from "@/assets/instagram-manicure-care.jpg.asset.json";
 import pedicureSoak from "@/assets/instagram-pedicure-soak.jpg.asset.json";
 import spaCare from "@/assets/instagram-spa-care.jpg.asset.json";
-import { ChevronDown, Droplets, Leaf, Package, ShieldCheck, Sparkles, Wind } from "lucide-react";
+import { Droplets, Leaf, Package, ShieldCheck, Sparkles, Wind } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
 import { Reveal } from "@/components/site/Reveal";
 import { VisitGuide } from "@/components/site/VisitGuide";
-import { Button } from "@/components/ui/button";
 
 const WHY = [
   { icon: ShieldCheck, title: "Autoclave sterilized", text: "Metal tools are sterilized and opened from a sealed pouch in front of you." },
@@ -180,56 +178,28 @@ function Index() {
 }
 
 function WhyUs() {
-  const [active, setActive] = useState(0);
-  const cur = WHY[active];
-  if (!cur) return null;
-  const ActiveIcon = cur.icon;
   return (
-    <section className="border-b border-border bg-background py-14 text-foreground md:py-24" aria-labelledby="why-heading">
+    <section className="border-b border-border bg-background py-14 text-foreground md:py-20" aria-labelledby="why-heading">
       <div className="mx-auto max-w-6xl px-5">
-        <Reveal className="mb-7 grid items-end gap-4 md:mb-12 md:grid-cols-[1.2fr_1fr] md:gap-20">
-          <div>
-            <p className="eyebrow text-muted-foreground">Why choose us</p>
-            <h2 id="why-heading" className="mt-4 font-display text-4xl leading-tight text-primary md:mt-5 md:text-5xl">Clean is our<br /><span className="font-serif italic">first luxury.</span></h2>
-          </div>
-          <p className="max-w-md font-serif text-lg leading-relaxed text-muted-foreground md:text-xl">Your health comes before the polish. Every visit follows a strict hygiene ritual — so all you have to do is relax.</p>
+        <Reveal className="mb-8 md:mb-10">
+          <p className="eyebrow text-muted-foreground">Why choose us</p>
+          <h2 id="why-heading" className="mt-4 font-display text-3xl leading-tight text-primary md:text-4xl">Clean is our <span className="font-serif italic">first luxury.</span></h2>
         </Reveal>
-
-        <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-14">
+        <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <Reveal>
-            <figure>
-              <div className="overflow-hidden rounded-sm">
-                <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="aspect-[16/11] w-full object-cover md:aspect-[4/3]" />
-              </div>
-              <figcaption className="mt-5 hidden min-h-24 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4 border-b border-border pb-5 md:grid">
-                <span className="grid h-11 w-11 shrink-0 place-items-center bg-secondary text-primary"><ActiveIcon className="h-5 w-5" aria-hidden="true" /></span>
-                <div className="min-w-0">
-                  <p className="eyebrow text-muted-foreground">Care in every detail</p>
-                  <p className="mt-2 font-serif text-2xl leading-tight text-primary">{cur.title}</p>
-                </div>
-                <span className="ml-auto pt-1 text-xs tabular-nums text-muted-foreground">{String(active + 1).padStart(2, "0")} / 06</span>
-              </figcaption>
-            </figure>
+            <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="aspect-[16/11] w-full rounded-sm object-cover" />
           </Reveal>
-
-          <div className="border-t border-border">
-            {WHY.map(({ icon: Icon, title, text }, i) => {
-              const on = i === active;
-              return (
-                <div key={title} className={cn("border-b border-border motion-safe:transition-colors", on && "bg-secondary/45")}>
-                  <Button type="button" variant="ghost" onClick={() => setActive(i)} aria-expanded={on} aria-controls={`why-detail-${i}`} id={`why-trigger-${i}`}
-                    className="group grid h-auto min-h-16 w-full grid-cols-[auto_minmax(0,1fr)_auto] gap-3 whitespace-normal rounded-none px-3 py-4 text-left shadow-none hover:bg-secondary/50 md:min-h-20 md:gap-4 md:px-4 md:py-5">
-                    <Icon className={cn("h-5 w-5 shrink-0", on ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
-                    <span className={cn("min-w-0 font-serif text-xl font-normal sm:text-2xl", on ? "text-primary" : "text-foreground")}>{title}</span>
-                    <ChevronDown className={cn("h-4 w-4 text-muted-foreground motion-safe:transition-transform", on && "rotate-180")} aria-hidden="true" />
-                  </Button>
-                  <div id={`why-detail-${i}`} role="region" aria-labelledby={`why-trigger-${i}`} hidden={!on}>
-                    <p className="pb-5 pl-11 pr-6 text-sm leading-relaxed text-muted-foreground md:pb-6 md:pl-13 md:pr-8">{text}</p>
-                  </div>
+          <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 md:gap-y-8">
+            {WHY.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
+                <Icon className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <div className="min-w-0">
+                  <h3 className="font-serif text-xl leading-tight text-primary">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
                 </div>
-              );
-            })}
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
