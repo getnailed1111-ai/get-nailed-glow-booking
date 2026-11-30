@@ -181,8 +181,9 @@ function WhyUs() {
   return (
     <section className="relative isolate overflow-hidden bg-deep text-primary-foreground" aria-labelledby="why-heading">
       <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover object-[55%_center] lg:object-center" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-deep/20" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 bg-linear-to-b from-deep/85 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-deep/45" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-linear-to-t from-deep via-deep/75 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 bg-linear-to-b from-deep/80 to-transparent" />
       <div className="relative mx-auto flex min-h-[740px] max-w-6xl flex-col px-5 py-12 md:py-16">
         <Reveal className="max-w-xl">
           <p className="eyebrow flex items-center gap-3 text-primary-foreground"><span className="h-px w-8 bg-accent" />Why choose us</p>
@@ -191,11 +192,12 @@ function WhyUs() {
         <div className="h-24 shrink-0 md:h-32" aria-hidden="true" />
         <ul className="mt-auto grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {WHY.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 rounded-lg border border-primary-foreground/60 bg-background/80 p-5 text-foreground shadow-sm backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 hover:bg-background/90 motion-reduce:transition-none md:p-6">
-                <Icon className="mt-1 h-5 w-5 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
-                <div className="min-w-0">
-                  <h3 className="font-serif text-xl leading-tight text-primary">{title}</h3>
-                  <p className="mt-2 text-sm font-normal leading-relaxed text-foreground/85">{text}</p>
+              <li key={title} className="relative grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 overflow-hidden rounded-xl border border-primary-foreground/25 bg-deep/55 p-5 shadow-lg shadow-deep/30 ring-1 ring-primary-foreground/10 ring-inset backdrop-blur-2xl backdrop-saturate-150 transition-all duration-500 hover:-translate-y-1 hover:border-primary-foreground/40 hover:bg-deep/45 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-6">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-br from-primary-foreground/25 via-primary-foreground/5 to-transparent" />
+                <Icon className="relative mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                <div className="relative min-w-0">
+                  <h3 className="font-serif text-xl leading-tight text-primary-foreground">{title}</h3>
+                  <p className="mt-2 text-sm font-normal leading-relaxed text-primary-foreground/80">{text}</p>
                 </div>
               </li>
             ))}
