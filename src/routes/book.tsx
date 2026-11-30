@@ -3,7 +3,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { Check, ChevronLeft } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, ChevronLeft, Clock3, Phone, Sparkles } from "lucide-react";
 import { createBooking, getFullSlots } from "@/lib/salon.functions";
 import { bookingSchema } from "@/lib/schemas";
 import { MENU, SALON, type Service } from "@/lib/site";
@@ -11,6 +11,8 @@ import { slotMinutes, slotsFor, toISODate } from "@/lib/slots";
 import { Field, inputCls } from "@/components/site/Field";
 import { StarMark } from "@/components/site/Logo";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import floralNails from "@/assets/instagram-floral-nails.jpg.asset.json";
 
 export const Route = createFileRoute("/book")({
   head: () => ({
@@ -49,6 +51,9 @@ function BookPage() {
   const [done, setDone] = useState(false);
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => setNow(new Date()), []);
+  useEffect(() => {
+    if (done) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [done]);
 
   const days = useMemo(() => {
     if (!now) return [];
@@ -84,48 +89,53 @@ function BookPage() {
 
   if (done) {
     return (
-      <div className="mx-auto max-w-xl px-5 py-32 text-center">
+      <div className="mx-auto max-w-xl px-5 py-20 text-center sm:py-28">
         <StarMark className="mx-auto h-16 w-16 text-primary motion-safe:animate-[spin_20s_linear_infinite]" />
-        <h1 className="mt-6 font-display text-4xl tracking-[0.05em] text-primary">You're booked in</h1>
+        <h1 className="mt-6 font-display text-4xl text-primary">You're booked in</h1>
         <p className="mt-4 font-serif text-xl italic">Thank you, {info.name}. Your {service?.name} is requested for {prettyDate} at {time}. We'll call {info.phone} to confirm.</p>
-        <button onClick={() => { setDone(false); setStep(0); setService(null); setDate(""); setTime(""); }} className="eyebrow mt-10 border border-primary px-8 py-3 text-primary hover:bg-primary hover:text-primary-foreground">Book another</button>
+        <Button className="mt-8 min-h-12 px-8" onClick={() => { setDone(false); setStep(0); setService(null); setDate(""); setTime(""); }}>Book another</Button>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[1fr_340px]">
-      <div className="min-w-0">
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:py-16">
+      <div className="mb-8 border-b border-border pb-8 sm:mb-10">
         <p className="eyebrow text-muted-foreground">Appointments</p>
-        <h1 className="mt-3 font-display text-4xl tracking-[0.06em] text-primary md:text-5xl">Book your visit</h1>
+        <h1 className="mt-3 font-display text-4xl text-primary sm:text-6xl">A little time for you.</h1>
+        <p className="mt-3 font-serif text-xl italic text-muted-foreground">Book your visit at Get Nailed Beauty Spa.</p>
+      </div>
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+      <div className="min-w-0">
 
-        <ol className="mt-8 grid grid-cols-3 gap-2">
+        <ol className="grid grid-cols-3 gap-3">
           {STEPS.map((s, i) => (
             <li key={s}>
-              <button type="button" disabled={i > step} onClick={() => setStep(i)} className={cn("w-full border-t-2 pt-3 text-left transition-colors", i <= step ? "border-primary text-primary" : "border-border text-muted-foreground")}>
-                <span className="eyebrow">{String(i + 1).padStart(2, "0")} · {s}</span>
-              </button>
+              <Button variant="ghost" type="button" disabled={i > step} onClick={() => setStep(i)} className={cn("h-auto min-h-16 w-full flex-col items-start justify-start gap-2 whitespace-normal rounded-none border-t-2 px-0 py-3 text-left transition-colors hover:bg-transparent", i <= step ? "border-primary text-primary" : "border-border text-muted-foreground")}>
+                <span className="flex items-center gap-2 text-xs">{i < step ? <Check className="h-4 w-4" /> : String(i + 1).padStart(2, "0")}</span><span className="text-sm font-medium">{s}</span>
+              </Button>
             </li>
           ))}
         </ol>
 
         {step === 0 && (
-          <section className="mt-10">
-            <div className="flex flex-wrap gap-2" role="tablist">
+          <section className="mt-7 sm:mt-9">
+            <h2 className="mb-5 font-serif text-2xl text-primary">What would you love today?</h2>
+            <div className="flex gap-2 overflow-x-auto pb-3" role="tablist" aria-label="Service categories">
               {MENU.map((c) => (
-                <button key={c.category} role="tab" aria-selected={cat === c.category} onClick={() => setCat(c.category)} className={cn("eyebrow border px-4 py-2 transition-colors", cat === c.category ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>{c.category}</button>
+                <Button variant="ghost" key={c.category} role="tab" aria-selected={cat === c.category} onClick={() => setCat(c.category)} className={cn("h-11 shrink-0 rounded-sm border px-4 text-sm font-normal transition-colors", cat === c.category ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>{c.category}</Button>
               ))}
             </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {MENU.find((c) => c.category === cat)?.items.map((s) => {
                 const sel = service?.name === s.name;
                 return (
-                  <button key={s.name} type="button" onClick={() => { setService(s); setStep(1); }} aria-pressed={sel} className={cn("group relative border bg-card p-5 text-left transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-md", sel ? "border-primary ring-1 ring-primary" : "border-border")}>
-                    <span className="flex items-baseline justify-between gap-3"><span className="font-serif text-xl">{s.name}</span><span className="font-display text-xl text-primary">{s.price}</span></span>
+                  <Button variant="ghost" key={s.name} type="button" onClick={() => { setService(s); setStep(1); }} aria-pressed={sel} className={cn("group relative block h-full min-h-36 whitespace-normal rounded-sm border bg-card p-5 text-left font-normal transition-colors hover:border-primary hover:bg-secondary/40", sel ? "border-primary ring-1 ring-primary" : "border-border")}>
+                    <span className="flex items-start justify-between gap-3"><span className="font-serif text-xl">{s.name}</span><span className="shrink-0 text-base font-medium text-primary">{s.price}</span></span>
                     {s.note && <span className="mt-1 block text-sm text-muted-foreground">{s.note}</span>}
-                    <span className="eyebrow mt-3 block text-muted-foreground/80">{s.duration}</span>
+                    <span className="mt-4 flex items-center justify-between text-xs text-muted-foreground"><span className="inline-flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5" />{s.duration}</span><ArrowRight className="h-4 w-4" /></span>
                     {sel && <Check className="absolute right-3 top-3 h-4 w-4 text-primary" />}
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -133,63 +143,68 @@ function BookPage() {
         )}
 
         {step === 1 && (
-          <section className="mt-10">
-            <p className="eyebrow text-muted-foreground">Choose a day</p>
-            <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
+          <section className="mt-7 sm:mt-9">
+            <p className="font-serif text-2xl text-primary">Choose a day</p>
+            <div className="mt-5 flex gap-2 overflow-x-auto pb-3">
               {days.map((d) => {
                 const iso = toISODate(d); const sel = iso === date;
                 return (
-                  <button key={iso} type="button" onClick={() => { setDate(iso); setTime(""); }} aria-pressed={sel} aria-label={d.toDateString()} className={cn("flex w-16 shrink-0 flex-col items-center border py-3 transition-colors", sel ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary")}>
-                    <span className="eyebrow text-[0.6rem]">{d.toLocaleDateString("en-US", { weekday: "short" })}</span>
+                  <Button variant="ghost" key={iso} type="button" onClick={() => { setDate(iso); setTime(""); }} aria-pressed={sel} aria-label={d.toDateString()} className={cn("flex h-auto w-[72px] shrink-0 flex-col items-center gap-0 rounded-sm border px-2 py-4 font-normal transition-colors", sel ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary")}>
+                    <span className="text-xs">{d.toLocaleDateString("en-US", { weekday: "short" })}</span>
                     <span className="mt-1 font-display text-2xl">{d.getDate()}</span>
-                    <span className="text-[0.65rem] opacity-70">{d.toLocaleDateString("en-US", { month: "short" })}</span>
-                  </button>
+                    <span className="text-xs opacity-70">{d.toLocaleDateString("en-US", { month: "short" })}</span>
+                  </Button>
                 );
               })}
             </div>
             {date && (
               <>
-                <p className="eyebrow mt-8 text-muted-foreground">Available times · {prettyDate}</p>
+                <p className="mt-6 text-sm text-muted-foreground">Available times · {prettyDate}</p>
                 {slots.every((s) => s.off) && !full.isLoading ? (
                   <p className="mt-4 font-serif text-lg italic">No times left this day — please choose another.</p>
                 ) : (
                   <div className={cn("mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5", full.isLoading && "opacity-50")}>
                     {slots.map(({ t, off }) => (
-                      <button key={t} type="button" disabled={off} onClick={() => { setTime(t); setStep(2); }} aria-pressed={time === t} className={cn("border py-3 text-sm transition-colors", time === t ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary", off && "cursor-not-allowed line-through opacity-40 hover:border-border")}>{t}</button>
+                      <Button variant="ghost" key={t} type="button" disabled={off} onClick={() => { setTime(t); setStep(2); }} aria-pressed={time === t} className={cn("h-12 rounded-sm border px-2 text-sm font-normal transition-colors", time === t ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary", off && "cursor-not-allowed line-through opacity-40 hover:border-border")}>{t}</Button>
                     ))}
                   </div>
                 )}
               </>
             )}
-            <button type="button" onClick={() => setStep(0)} className="eyebrow mt-8 inline-flex items-center gap-1 text-muted-foreground hover:text-primary"><ChevronLeft className="h-3 w-3" /> Change service</button>
+            <Button variant="ghost" type="button" onClick={() => setStep(0)} className="mt-6 h-11 px-0 text-muted-foreground hover:bg-transparent hover:text-primary"><ChevronLeft className="h-3 w-3" /> Change service</Button>
           </section>
         )}
 
         {step === 2 && (
-          <form onSubmit={submit} noValidate className="mt-10 grid gap-6 sm:grid-cols-2">
-            <Field label="Full name" error={errors["name"]}><input className={inputCls} value={info.name} onChange={(e) => setInfo({ ...info, name: e.target.value })} autoComplete="name" /></Field>
-            <Field label="Phone" error={errors["phone"]}><input className={inputCls} type="tel" value={info.phone} onChange={(e) => setInfo({ ...info, phone: e.target.value })} autoComplete="tel" /></Field>
-            <div className="sm:col-span-2"><Field label="Email (optional)" error={errors["email"]}><input className={inputCls} type="email" value={info.email} onChange={(e) => setInfo({ ...info, email: e.target.value })} autoComplete="email" /></Field></div>
-            <div className="sm:col-span-2"><Field label="Notes (optional)"><textarea className={inputCls} rows={3} value={info.notes} onChange={(e) => setInfo({ ...info, notes: e.target.value })} placeholder="Preferred technician, nail art ideas…" /></Field></div>
-            <div className="flex flex-wrap items-center gap-6 sm:col-span-2">
-              <button type="submit" disabled={m.isPending} className="eyebrow bg-primary px-10 py-4 text-primary-foreground transition-colors hover:bg-deep disabled:opacity-60">{m.isPending ? "Sending…" : "Confirm booking"}</button>
-              <button type="button" onClick={() => setStep(1)} className="eyebrow inline-flex items-center gap-1 text-muted-foreground hover:text-primary"><ChevronLeft className="h-3 w-3" /> Change time</button>
+          <form onSubmit={submit} noValidate className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="sm:col-span-2"><h2 className="font-serif text-2xl text-primary">Your details</h2><p className="mt-2 text-sm text-muted-foreground">We’ll call you to confirm your appointment.</p></div>
+            <Field label="Full name" error={errors["name"]}><input className={cn(inputCls, "rounded-sm focus-visible:ring-2 focus-visible:ring-ring/40")} value={info.name} onChange={(e) => setInfo({ ...info, name: e.target.value })} autoComplete="name" /></Field>
+            <Field label="Phone" error={errors["phone"]}><input className={cn(inputCls, "rounded-sm focus-visible:ring-2 focus-visible:ring-ring/40")} type="tel" value={info.phone} onChange={(e) => setInfo({ ...info, phone: e.target.value })} autoComplete="tel" /></Field>
+            <div className="sm:col-span-2"><Field label="Email (optional)" error={errors["email"]}><input className={cn(inputCls, "rounded-sm focus-visible:ring-2 focus-visible:ring-ring/40")} type="email" value={info.email} onChange={(e) => setInfo({ ...info, email: e.target.value })} autoComplete="email" /></Field></div>
+            <div className="sm:col-span-2"><Field label="Notes (optional)"><textarea className={cn(inputCls, "rounded-sm focus-visible:ring-2 focus-visible:ring-ring/40")} rows={3} value={info.notes} onChange={(e) => setInfo({ ...info, notes: e.target.value })} placeholder="Preferred technician, nail art ideas…" /></Field></div>
+            <div className="flex flex-col items-stretch gap-2 sm:col-span-2 sm:flex-row sm:items-center sm:gap-5">
+              <Button type="submit" disabled={m.isPending} className="min-h-12 rounded-sm px-8">{m.isPending ? "Sending…" : "Confirm booking"}<ArrowRight /></Button>
+              <Button variant="ghost" type="button" onClick={() => setStep(1)} className="h-12 text-muted-foreground"><ChevronLeft className="h-3 w-3" /> Change time</Button>
             </div>
           </form>
         )}
       </div>
 
-      <aside className="h-fit bg-deep p-8 text-primary-foreground lg:sticky lg:top-28">
-        <p className="eyebrow text-accent">Your appointment</p>
-        <dl className="mt-6 space-y-4">
-          <div><dt className="eyebrow opacity-60">Service</dt><dd className="mt-1 font-serif text-xl">{service ? `${service.name} · ${service.price}` : "—"}</dd></div>
-          <div><dt className="eyebrow opacity-60">Day</dt><dd className="mt-1 font-serif text-xl">{prettyDate || "—"}</dd></div>
-          <div><dt className="eyebrow opacity-60">Time</dt><dd className="mt-1 font-serif text-xl">{time || "—"}</dd></div>
-        </dl>
-        <div className="mt-8 border-t border-primary-foreground/15 pt-6 text-sm opacity-80">
-          Prefer to call? <a href={SALON.phoneHref} className="underline hover:text-accent">{SALON.phone}</a>
+      <aside className="overflow-hidden rounded-sm border border-border bg-card lg:sticky lg:top-28">
+        <div className="relative h-44 overflow-hidden">
+          <img src={floralNails.url} alt="Floral French-tip nails at Get Nailed" className="h-full w-full object-cover object-center" />
+        </div>
+        <div className="p-6">
+          <div className="flex items-center justify-between"><h2 className="font-serif text-2xl text-primary">Your appointment</h2><Sparkles className="h-5 w-5 text-primary" /></div>
+          <dl className="mt-5 divide-y divide-border">
+            <div className="pb-4"><dt className="text-xs text-muted-foreground">Service</dt><dd className="mt-1 font-serif text-xl">{service?.name || "Choose your treatment"}</dd>{service && <dd className="mt-2 flex items-center justify-between text-sm text-muted-foreground"><span>{service.duration}</span><span className="font-medium text-primary">{service.price}</span></dd>}</div>
+            <div className="flex items-start gap-3 py-4"><CalendarDays className="mt-1 h-4 w-4 text-muted-foreground" /><div><dt className="text-xs text-muted-foreground">Day</dt><dd className="mt-1 text-sm">{prettyDate || "Choose a day"}</dd></div></div>
+            <div className="flex items-start gap-3 py-4"><Clock3 className="mt-1 h-4 w-4 text-muted-foreground" /><div><dt className="text-xs text-muted-foreground">Time</dt><dd className="mt-1 text-sm">{time || "Choose a time"}</dd></div></div>
+          </dl>
+          <div className="border-t border-border pt-4"><p className="text-xs text-muted-foreground">Prefer to book by phone?</p><Button asChild variant="link" className="mt-1 h-11 px-0"><a href={SALON.phoneHref}><Phone />{SALON.phone}</a></Button></div>
         </div>
       </aside>
+      </div>
     </div>
   );
 }

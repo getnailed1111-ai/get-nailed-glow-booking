@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Polish booking steps and mobile layout
+- [x] Polish the service menu and mobile layout
+- [x] Polish reviews and review form on desktop and mobile
 - [x] Add visitor questions and a practical hours, directions and contact section
 - [ ] Owner creates her account at /auth (first sign-up becomes admin)
 - [ ] Real manicure / kids / extras / waxing prices (waiting on owner)
