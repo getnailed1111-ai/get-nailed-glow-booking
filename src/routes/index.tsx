@@ -11,6 +11,8 @@ import soak from "@/assets/gallery-soak.jpg";
 import manicure from "@/assets/gallery-manicure.jpg";
 import { Droplets, Leaf, Package, ShieldCheck, Sparkles, Wind } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
+import { Reveal } from "@/components/site/Reveal";
 
 const WHY = [
   { icon: ShieldCheck, title: "Autoclave sterilized", text: "Metal tools are sterilized and opened from a sealed pouch in front of you." },
@@ -20,6 +22,8 @@ const WHY = [
   { icon: Wind, title: "Fresh, clean air", text: "Ventilated stations keep the salon calm and odor-free." },
   { icon: Sparkles, title: "Expert technicians", text: "Licensed, detail-obsessed artists who love what they do." },
 ];
+
+const TRUST = ["Hospital-grade sterilization", "Single-use files & buffers", "Disposable tub liners", "Organic scrubs & lotions", "CND & OPI products", "Licensed technicians", "Open 7 days"];
 
 const FLOAT = [
   { name: "Cosmo Spa Pedicure", price: "$65", tag: "Signature", pos: "-right-6 top-[18%]" },
@@ -89,38 +93,19 @@ function Index() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-10 gap-y-3 px-5 py-6">
-          {["Hospital-grade sterilization", "Single-use files & buffers", "Disposable tub liners", "Organic scrubs & lotions", "CND & OPI products"].map((t) => (
-            <span key={t} className="eyebrow flex items-center gap-2 text-primary"><StarMark className="h-3 w-3" />{t}</span>
+      <section className="overflow-hidden border-b border-border bg-background py-6" aria-label="Our hygiene promise">
+        <div className="flex w-max motion-safe:animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused]">
+          {[0, 1].map((k) => (
+            <div key={k} className="flex shrink-0 gap-14 pr-14" aria-hidden={k === 1}>
+              {TRUST.map((t) => (
+                <span key={t} className="eyebrow flex items-center gap-3 whitespace-nowrap text-primary"><StarMark className="h-3 w-3 text-accent-foreground" />{t}</span>
+              ))}
+            </div>
           ))}
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-deep py-24 text-primary-foreground">
-        <div className="pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden="true">
-          <div className="grid h-full grid-cols-8 place-items-center gap-10 p-10">{Array.from({ length: 48 }, (_, i) => <StarMark key={i} className="h-10 w-10" />)}</div>
-        </div>
-        <div className="relative mx-auto max-w-6xl px-5">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow text-accent">Why choose us</p>
-            <h2 className="mt-4 font-display text-4xl tracking-[0.05em] md:text-6xl">Clean is our first luxury</h2>
-            <p className="mt-6 font-serif text-xl italic opacity-85">Your health comes before the polish. Every visit follows a strict hygiene ritual — so all you have to do is relax.</p>
-          </div>
-          <div className="relative mt-14">
-            <div className="absolute -inset-3 border border-accent/40 md:-inset-5" />
-            <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="relative w-full object-cover shadow-2xl" />
-          </div>
-          <ul className="mt-16 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {WHY.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-accent/50 text-accent"><Icon className="h-5 w-5" /></span>
-                <span className="min-w-0"><span className="block font-serif text-xl">{title}</span><span className="mt-1 block text-sm opacity-70">{text}</span></span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <WhyUs />
 
       <section className="bg-secondary py-24">
         <div className="mx-auto max-w-6xl px-5">
@@ -130,8 +115,9 @@ function Index() {
           </div>
           <div className="mt-10 grid auto-rows-[220px] grid-cols-2 gap-3 md:grid-cols-4">
             {GALLERY.map((g) => (
-              <figure key={g.alt} className={cn("group relative overflow-hidden", g.span)}>
-                <img src={g.src} alt={g.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <figure key={g.alt} className={cn("group relative overflow-hidden ring-1 ring-border", g.span)}>
+                <img src={g.src} alt={g.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <div className="pointer-events-none absolute inset-3 border border-primary-foreground/0 transition-all duration-500 group-hover:inset-4 group-hover:border-primary-foreground/60" />
                 <figcaption className="eyebrow absolute inset-x-0 bottom-0 bg-linear-to-t from-deep/80 to-transparent p-4 text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100">{g.alt}</figcaption>
               </figure>
             ))}
@@ -140,17 +126,17 @@ function Index() {
       </section>
 
       <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 md:grid-cols-2">
-        <img src={pedicure} alt="Pedicure chairs and petal-filled basins in our teal spa room" width={1200} height={1408} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+        <Reveal className="group relative"><div className="absolute -inset-4 border border-accent/50 transition-all duration-700 group-hover:-inset-6" /><div className="relative overflow-hidden"><img src={pedicure} alt="Pedicure chairs and petal-filled basins in our teal spa room" width={1200} height={1408} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" /></div></Reveal>
         <div>
           <p className="eyebrow text-muted-foreground">Signature ritual</p>
           <h2 className="mt-4 font-display text-4xl tracking-[0.05em] text-primary md:text-5xl">Cosmo Spa Pedicure</h2>
           <p className="mt-6 font-serif text-xl italic text-foreground/80">Choose Green Tea & Honey, Chamomile, Pearl or Onsen. Every spa pedicure includes a longer massage, hot towel wrap and hot stone massage.</p>
           <ul className="mt-8 divide-y divide-border border-y border-border">
             {pedis.slice(0, 4).map((p) => (
-              <li key={p.name} className="flex items-baseline justify-between gap-4 py-4">
+              <li key={p.name}><Link to="/book" search={{ service: p.name }} className="group flex items-baseline justify-between gap-4 py-4 transition-colors hover:text-primary">
                 <span className="font-serif text-xl">{p.name}</span>
-                <span className="font-display text-xl text-primary">{p.price}</span>
-              </li>
+                <span className="font-display text-xl text-primary"><span className="eyebrow mr-3 text-[0.6rem] text-accent-foreground opacity-0 transition-opacity group-hover:opacity-100">Book →</span>{p.price}</span>
+              </Link></li>
             ))}
           </ul>
           <Link to="/menu" className="eyebrow mt-8 inline-block text-primary underline-offset-8 hover:underline">Full spa menu →</Link>
@@ -163,7 +149,8 @@ function Index() {
           <h2 className="mt-6 font-display text-4xl tracking-[0.05em] text-primary">Loved in Parker</h2>
           <div className="mt-12 grid gap-6 text-left md:grid-cols-3">
             {CURATED_REVIEWS.map((r) => (
-              <figure key={r.author} className="bg-card p-8 shadow-sm">
+              <figure key={r.author} className="group relative bg-card p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+                <span className="absolute right-6 top-2 font-display text-7xl text-accent/40 transition-colors group-hover:text-accent">“</span>
                 <Stars value={r.rating} />
                 <blockquote className="mt-4 font-serif text-lg italic leading-relaxed">“{r.text}”</blockquote>
                 <figcaption className="eyebrow mt-6 text-muted-foreground">{r.author} · {r.source === "google" ? "Google" : "Yelp"}</figcaption>
@@ -181,5 +168,79 @@ function Index() {
         <Link to="/book" className="eyebrow mt-8 inline-block bg-primary px-10 py-4 text-primary-foreground transition-colors hover:bg-deep">Book now</Link>
       </section>
     </>
+  );
+}
+
+function WhyUs() {
+  const [active, setActive] = useState(0);
+  const cur = WHY[active] ?? WHY[0]!;
+  const ActiveIcon = cur.icon;
+  return (
+    <section className="relative overflow-hidden bg-deep py-28 text-primary-foreground">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,color-mix(in_oklab,var(--accent)_22%,transparent),transparent_60%)]" aria-hidden="true" />
+      <StarMark dot={false} className="pointer-events-none absolute -bottom-48 -right-48 h-[560px] w-[560px] text-primary-foreground/[0.04] motion-safe:animate-[spin_160s_linear_infinite]" />
+      <div className="relative mx-auto max-w-6xl px-5">
+        <Reveal className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
+          <div>
+            <p className="eyebrow flex items-center gap-3 text-accent"><span className="h-px w-10 bg-accent" />Why choose us</p>
+            <h2 className="mt-6 font-display text-4xl leading-[1.05] tracking-[0.04em] md:text-6xl">Clean is our<br /><span className="font-serif italic text-accent">first</span> luxury</h2>
+          </div>
+          <p className="max-w-sm font-serif text-xl italic opacity-80">Your health comes before the polish. Every visit follows a strict hygiene ritual — so all you have to do is relax.</p>
+        </Reveal>
+
+        <div className="mt-16 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
+          <Reveal className="relative">
+            <div className="group relative overflow-hidden">
+              <img src={hygiene} alt="Get Nailed sterilization station with sealed tool pouches, autoclave and branded towels" width={1600} height={1100} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105 lg:aspect-auto lg:h-[620px]" />
+              <div className="pointer-events-none absolute inset-4 border border-primary-foreground/40" />
+              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-deep via-deep/70 to-transparent p-8 pt-24">
+                <div key={active} className="flex items-start gap-5 animate-in fade-in slide-in-from-bottom-3 duration-500">
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground shadow-[0_0_40px_-5px_var(--accent)]"><ActiveIcon className="h-6 w-6" /></span>
+                  <div className="min-w-0">
+                    <p className="eyebrow text-accent">Promise {String(active + 1).padStart(2, "0")} / {String(WHY.length).padStart(2, "0")}</p>
+                    <p className="mt-1 font-display text-2xl tracking-[0.04em] md:text-3xl">{cur.title}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="absolute -right-3 -top-3 hidden rotate-6 bg-background px-5 py-4 text-center text-foreground shadow-2xl md:block">
+              <span className="block font-display text-4xl text-primary">100%</span>
+              <span className="eyebrow text-[0.6rem] text-muted-foreground">tools sterilized</span>
+            </div>
+          </Reveal>
+
+          <ul className="flex flex-col justify-center divide-y divide-primary-foreground/10 border-y border-primary-foreground/10">
+            {WHY.map(({ icon: Icon, title, text }, i) => {
+              const on = i === active;
+              return (
+                <li key={title}>
+                  <button type="button" onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)} aria-pressed={on}
+                    className="group relative grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-5 py-5 text-left outline-hidden focus-visible:ring-2 focus-visible:ring-accent">
+                    <span className={cn("absolute inset-y-0 left-0 w-0.5 bg-accent transition-transform duration-500 origin-top", on ? "scale-y-100" : "scale-y-0")} />
+                    <span className={cn("pl-4 font-display text-sm tabular-nums transition-colors", on ? "text-accent" : "opacity-40")}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className="min-w-0">
+                      <span className={cn("block font-serif text-2xl transition-all duration-500", on ? "translate-x-1 text-primary-foreground" : "opacity-70 group-hover:opacity-100")}>{title}</span>
+                      <span className={cn("grid transition-all duration-500", on ? "grid-rows-[1fr] opacity-80" : "grid-rows-[0fr] opacity-0")}>
+                        <span className="overflow-hidden"><span className="block pt-2 text-sm leading-relaxed">{text}</span></span>
+                      </span>
+                    </span>
+                    <span className={cn("grid h-11 w-11 place-items-center rounded-full border transition-all duration-500", on ? "rotate-0 border-accent bg-accent text-accent-foreground" : "-rotate-12 border-primary-foreground/25 text-accent")}><Icon className="h-5 w-5" /></span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <Reveal className="mt-16 grid grid-cols-2 gap-px bg-primary-foreground/10 md:grid-cols-4" delay={150}>
+          {[["Sealed", "tool pouches"], ["New", "files every guest"], ["Lined", "spa tubs"], ["Licensed", "nail artists"]].map(([a, b]) => (
+            <div key={a} className="bg-deep px-6 py-8 text-center transition-colors hover:bg-primary/40">
+              <span className="block font-display text-3xl tracking-[0.05em] text-accent">{a}</span>
+              <span className="eyebrow mt-2 block opacity-60">{b}</span>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </section>
   );
 }
