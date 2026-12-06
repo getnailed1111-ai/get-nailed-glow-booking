@@ -3,12 +3,12 @@ import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/r
 import { useServerFn } from "@tanstack/react-start";
 import { useMemo, useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { CalendarDays, Check, LogOut, Phone, Plus, Users, X } from "lucide-react";
+import { CalendarDays, Check, LogOut, Phone, Plus, Undo2, Users, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { addVisit, amIAdmin, listBookings, setBookingStatus } from "@/lib/admin.functions";
+import { addVisit, amIAdmin, listBookings, setBookingStatus, type STATUSES } from "@/lib/admin.functions";
 import { summarizeClients, type BookingRow } from "@/lib/clients";
 import { ALL_SERVICES } from "@/lib/site";
-import { toISODate } from "@/lib/slots";
+import { slotMinutes, toISODate } from "@/lib/slots";
 import { Field, inputCls } from "@/components/site/Field";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +26,9 @@ export const Route = createFileRoute("/_authenticated/admin")({
   }),
   component: AdminPage,
 });
+
+// Same day: earliest time first. Walk-ins without a time sort to the top of their day.
+const byTime = (a: BookingRow, b: BookingRow) => slotMinutes(a.booking_time) - slotMinutes(b.booking_time);
 
 const STATUS_STYLE: Record<string, string> = {
   pending: "bg-accent/30 text-accent-foreground",
@@ -69,7 +72,7 @@ function AdminPage() {
   const q = search.trim().toLowerCase();
   const match = (r: BookingRow) => !q || r.name.toLowerCase().includes(q) || r.phone.includes(q);
   const upcoming = rows.filter((r) => r.booking_date >= today && (r.status === "pending" || r.status === "confirmed") && match(r))
-    .sort((a, b) => a.booking_date.localeCompare(b.booking_date));
+    .sort((a, b) => a.booking_date.localeCompare(b.booking_date) || byTime(a, b));
   const todayCount = rows.filter((r) => r.booking_date === today && r.status !== "cancelled").length;
   const pendingCount = rows.filter((r) => r.status === "pending").length;
 
@@ -77,7 +80,7 @@ function AdminPage() {
     <div className="mx-auto max-w-6xl px-5 py-12">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
         <div className="min-w-0"><p className="eyebrow text-muted-foreground">Owner dashboard</p><h1 className="mt-2 font-display text-4xl tracking-[0.05em] text-primary">Appointments</h1></div>
-        <button onClick={signOut} className="eyebrow inline-flex items-center gap-2 text-muted-foreground hover:text-primary"><LogOut className="h-3.5 w-3.5" />Sign out</button>
+        <button onClick={signOut} className="eyebrow inline-flex min-h-11 items-center gap-2 text-muted-foreground hover:text-primary"><LogOut className="h-3.5 w-3.5" />Sign out</button>
       </div>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -88,10 +91,10 @@ function AdminPage() {
 
       <div className="mt-10 flex flex-wrap items-center gap-2">
         {([["upcoming", "Upcoming", CalendarDays], ["all", "All appointments", CalendarDays], ["clients", "Clients", Users]] as const).map(([k, l, Icon]) => (
-          <button key={k} onClick={() => setTab(k)} className={cn("eyebrow inline-flex items-center gap-2 border px-4 py-2", tab === k ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}><Icon className="h-3.5 w-3.5" />{l}</button>
+          <button key={k} onClick={() => setTab(k)} aria-pressed={tab === k} className={cn("eyebrow inline-flex min-h-11 items-center gap-2 border px-4 py-2", tab === k ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}><Icon className="h-3.5 w-3.5" />{l}</button>
         ))}
-        <input placeholder="Search name or phone" value={search} onChange={(e) => setSearch(e.target.value)} className="ml-auto w-full border border-input bg-card px-4 py-2 text-sm sm:w-64" />
-        <button onClick={() => setAdding((v) => !v)} className="eyebrow inline-flex items-center gap-2 bg-accent px-4 py-2 text-accent-foreground"><Plus className="h-3.5 w-3.5" />Add walk-in visit</button>
+        <input placeholder="Search name or phone" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search name or phone" className="ml-auto min-h-11 w-full border border-input bg-card px-4 py-2 text-sm sm:w-64" />
+        <button onClick={() => setAdding((v) => !v)} className="eyebrow inline-flex min-h-11 items-center gap-2 bg-accent px-4 py-2 text-accent-foreground"><Plus className="h-3.5 w-3.5" />Add walk-in visit</button>
       </div>
 
       {adding && <AddVisitForm onDone={() => setAdding(false)} />}
@@ -99,7 +102,7 @@ function AdminPage() {
       {bookings.isLoading ? <p className="mt-10 text-muted-foreground">Loading appointments…</p> : (
         <div className="mt-6">
           {tab === "upcoming" && <BookingList rows={upcoming} empty="No upcoming appointments." />}
-          {tab === "all" && <BookingList rows={rows.filter(match)} empty="No appointments yet." />}
+          {tab === "all" && <BookingList rows={rows.filter(match).sort((a, b) => b.booking_date.localeCompare(a.booking_date) || byTime(a, b))} empty="No appointments yet." />}
           {tab === "clients" && <ClientList rows={rows} search={q} />}
         </div>
       )}
@@ -119,26 +122,31 @@ function BookingList({ rows, empty }: { rows: BookingRow[]; empty: string }) {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["admin-bookings"] }),
     onError: (e) => toast.error(e instanceof Error ? e.message : "Update failed"),
   });
-  if (rows.length === 0) return <p className="py-10 font-serif text-lg italic text-muted-foreground">{empty}</p>;
-  const set = (id: string, status: "confirmed" | "completed" | "cancelled" | "no-show") => m.mutate({ data: { id, status } });
+  if (rows.length === 0) return <p className="py-10 font-serif text-lg text-muted-foreground">{empty}</p>;
+  const LABEL = { confirmed: "Confirmed", completed: "Marked as visited", cancelled: "Cancelled", "no-show": "Marked as no-show" } as const;
+  const set = (r: BookingRow, status: keyof typeof LABEL) => m.mutate({ data: { id: r.id, status } }, {
+    // A mis-tap is easy on a phone: every change can be taken back from the toast.
+    onSuccess: () => toast(`${LABEL[status]}: ${r.name}`, { action: { label: "Undo", onClick: () => m.mutate({ data: { id: r.id, status: r.status as (typeof STATUSES)[number] } }) } }),
+  });
   return (
     <ul className="divide-y divide-border border-y border-border">
       {rows.map((r) => (
         <li key={r.id} className="grid gap-4 py-5 md:grid-cols-[140px_minmax(0,1fr)_auto] md:items-center">
           <div><p className="font-display text-xl text-primary">{new Date(`${r.booking_date}T12:00:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</p><p className="text-sm text-muted-foreground">{r.booking_time}</p></div>
           <div className="min-w-0">
-            <p className="flex flex-wrap items-center gap-2"><span className="font-serif text-xl">{r.name}</span><span className={cn("eyebrow px-2 py-0.5 text-[0.6rem]", STATUS_STYLE[r.status])}>{r.status}</span></p>
+            <p className="flex flex-wrap items-center gap-2"><span className="font-serif text-xl">{r.name}</span><span className={cn("eyebrow px-2 py-0.5 text-xs", STATUS_STYLE[r.status])}>{r.status}</span></p>
             <p className="text-sm text-muted-foreground">{r.service}</p>
-            <a href={`tel:${r.phone}`} className="mt-1 inline-flex items-center gap-1 text-sm text-primary"><Phone className="h-3 w-3" />{r.phone}</a>
-            {r.notes && <p className="mt-1 text-sm italic text-foreground/70">“{r.notes}”</p>}
+            <a href={`tel:${r.phone}`} className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm text-primary"><Phone className="h-3 w-3" />{r.phone}</a>
+            {r.notes && <p className="mt-1 text-sm text-foreground/70">“{r.notes}”</p>}
           </div>
           <div className="flex flex-wrap gap-2">
-            {r.status === "pending" && <Action onClick={() => set(r.id, "confirmed")} primary><Check className="h-3.5 w-3.5" />Confirm</Action>}
+            {r.status === "pending" && <Action onClick={() => set(r, "confirmed")} primary><Check className="h-3.5 w-3.5" />Confirm</Action>}
             {(r.status === "pending" || r.status === "confirmed") && <>
-              <Action onClick={() => set(r.id, "completed")}><Check className="h-3.5 w-3.5" />Visited</Action>
-              <Action onClick={() => set(r.id, "no-show")}>No-show</Action>
-              <Action onClick={() => set(r.id, "cancelled")}><X className="h-3.5 w-3.5" />Cancel</Action>
+              <Action onClick={() => set(r, "completed")}><Check className="h-3.5 w-3.5" />Visited</Action>
+              <Action onClick={() => set(r, "no-show")}>No-show</Action>
+              <Action onClick={() => set(r, "cancelled")}><X className="h-3.5 w-3.5" />Cancel</Action>
             </>}
+            {(r.status === "cancelled" || r.status === "no-show") && <Action onClick={() => set(r, "confirmed")}><Undo2 className="h-3.5 w-3.5" />Restore</Action>}
           </div>
         </li>
       ))}
@@ -147,14 +155,14 @@ function BookingList({ rows, empty }: { rows: BookingRow[]; empty: string }) {
 }
 
 function Action({ children, onClick, primary }: { children: React.ReactNode; onClick: () => void; primary?: boolean }) {
-  return <button onClick={onClick} className={cn("eyebrow inline-flex items-center gap-1 border px-3 py-2 text-[0.6rem] transition-colors", primary ? "border-primary bg-primary text-primary-foreground hover:bg-deep" : "border-border hover:border-primary hover:text-primary")}>{children}</button>;
+  return <button onClick={onClick} className={cn("eyebrow inline-flex min-h-11 items-center gap-1 border px-4 py-2 transition-colors", primary ? "border-primary bg-primary text-primary-foreground hover:bg-deep" : "border-border hover:border-primary hover:text-primary")}>{children}</button>;
 }
 
 function ClientList({ rows, search }: { rows: BookingRow[]; search: string }) {
   const clients = useMemo(() => summarizeClients(rows), [rows]);
   const [open, setOpen] = useState<string | null>(null);
   const list = clients.filter((c) => !search || c.name.toLowerCase().includes(search) || c.phone.includes(search));
-  if (list.length === 0) return <p className="py-10 font-serif text-lg italic text-muted-foreground">No clients yet. Mark appointments as "Visited" to build each client's history.</p>;
+  if (list.length === 0) return <p className="py-10 font-serif text-lg text-muted-foreground">No clients yet. Mark appointments as "Visited" to build each client's history.</p>;
   return (
     <ul className="divide-y divide-border border-y border-border">
       {list.map((c) => {
@@ -163,12 +171,12 @@ function ClientList({ rows, search }: { rows: BookingRow[]; search: string }) {
           <li key={c.key} className="py-5">
             <button onClick={() => setOpen(open === c.key ? null : c.key)} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 text-left">
               <span className="min-w-0"><span className="block font-serif text-xl">{c.name}</span><span className="text-sm text-muted-foreground">{c.phone}{c.lastVisit && ` · last visit ${c.lastVisit}`}</span></span>
-              <span className="text-right"><span className="block font-display text-2xl text-primary">{c.visits}</span><span className="eyebrow text-[0.6rem] text-muted-foreground">visits</span></span>
+              <span className="text-right"><span className="block font-display text-2xl text-primary">{c.visits}</span><span className="eyebrow text-xs text-muted-foreground">visits</span></span>
             </button>
             {open === c.key && (
               <ul className="mt-4 space-y-1 border-l-2 border-accent pl-4 text-sm">
                 {history.length === 0 ? <li className="text-muted-foreground">No completed visits yet ({c.upcoming} upcoming).</li> :
-                  history.map((h) => <li key={h.id}><span className="text-primary">{h.booking_date}</span> · {h.service}{h.notes && <span className="italic text-muted-foreground"> — {h.notes}</span>}</li>)}
+                  history.map((h) => <li key={h.id}><span className="text-primary">{h.booking_date}</span> · {h.service}{h.notes && <span className="text-muted-foreground"> — {h.notes}</span>}</li>)}
               </ul>
             )}
           </li>

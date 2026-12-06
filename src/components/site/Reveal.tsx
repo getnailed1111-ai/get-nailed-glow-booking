@@ -14,7 +14,7 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
   }, []);
   return (
     <div ref={ref} style={{ transitionDelay: `${delay}ms` }}
-      className={cn("transition-all duration-1000 ease-out motion-reduce:transition-none", shown ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100", className)}>
+      className={cn("transition-[transform,opacity] duration-700 ease-out motion-reduce:transition-none", shown ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100", className)}>
       {children}
     </div>
   );

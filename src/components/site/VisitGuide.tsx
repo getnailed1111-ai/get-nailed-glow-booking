@@ -12,7 +12,7 @@ export function VisitGuide() {
           <div>
             <p className="eyebrow text-muted-foreground">A little peace of mind</p>
             <h2 id="questions-heading" className="mt-4 font-display text-4xl text-primary md:text-5xl">Before your visit</h2>
-            <p className="mt-6 max-w-sm font-serif text-xl italic text-muted-foreground">Your inspiration, your ritual, your moment.</p>
+            <p className="mt-6 max-w-sm font-serif text-xl text-muted-foreground">Your inspiration, your ritual, your moment.</p>
             <Button asChild variant="link" className="mt-6 h-auto min-h-11 px-0 text-primary">
               <a href={SALON.phoneHref}><Phone />Ask the salon</a>
             </Button>

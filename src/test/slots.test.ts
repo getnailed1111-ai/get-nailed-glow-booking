@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { slotsFor } from "@/lib/slots";
+import { slotMinutes, slotsFor } from "@/lib/slots";
 
 describe("booking slots follow opening hours", () => {
   it("weekday opens 9:30am, last start 6pm (close 7pm)", () => {
@@ -14,5 +14,12 @@ describe("booking slots follow opening hours", () => {
     const s = slotsFor("2026-12-06");
     expect(s[0]).toBe("10:00am");
     expect(s.at(-1)).toBe("4:00pm");
+  });
+});
+
+describe("admin sorts a day's appointments by time", () => {
+  it("orders labels by clock time, walk-ins first", () => {
+    const times = ["2:00pm", "walk-in", "9:30am", "12:00pm", "10:00am"];
+    expect([...times].sort((a, b) => slotMinutes(a) - slotMinutes(b))).toEqual(["walk-in", "9:30am", "10:00am", "12:00pm", "2:00pm"]);
   });
 });

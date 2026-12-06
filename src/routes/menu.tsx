@@ -34,9 +34,9 @@ function MenuPage() {
         <img src={pedicure} alt="Relaxing spa pedicure treatment" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
         <div className="absolute inset-0 -z-10 bg-deep/65" />
         <div className="mx-auto max-w-6xl px-5 py-14 text-primary-foreground sm:py-20">
-          <p className="text-xs uppercase">Get Nailed Beauty Spa · Parker</p>
+          <p className="eyebrow">Get Nailed Beauty Spa · Parker</p>
           <h1 className="mt-4 font-display text-5xl sm:text-7xl">The spa menu.</h1>
-          <p className="mt-4 max-w-sm font-serif text-2xl italic text-primary-foreground/90">Beautiful nails. A moment to unwind.</p>
+          <p className="mt-4 max-w-sm font-serif text-2xl text-primary-foreground/90">Beautiful nails. A moment to unwind.</p>
           <Button asChild variant="secondary" className="mt-7 h-12 rounded-sm px-6"><Link to="/book">Book your visit <ArrowUpRight /></Link></Button>
         </div>
       </section>
@@ -49,7 +49,7 @@ function MenuPage() {
         {MENU.map((cat, index) => (
           <section id={`menu-${cat.category.toLowerCase()}`} key={cat.category} className="scroll-mt-36 border-b border-border py-10 first:pt-0 last:border-0 sm:grid sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-10 sm:py-14 lg:grid-cols-[280px_minmax(0,1fr)]">
             <Reveal>
-              <p className="text-xs text-muted-foreground">0{index + 1} / THE COLLECTION</p>
+              <p className="text-xs text-muted-foreground">0{index + 1} / The collection</p>
               <h2 className="mt-3 font-display text-4xl text-primary">{cat.category}</h2>
               {cat.category === "Pedicures" && <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{PEDICURE_INCLUDES}</p>}
             </Reveal>

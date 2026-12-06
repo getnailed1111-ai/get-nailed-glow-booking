@@ -8,7 +8,7 @@ import { addReview, getReviews } from "@/lib/salon.functions";
 import { reviewSchema } from "@/lib/schemas";
 import { CURATED_REVIEWS, SALON } from "@/lib/site";
 import { Stars } from "@/components/site/Stars";
-import { Field, inputCls } from "@/components/site/Field";
+import { Field, inputCls, focusFirstError } from "@/components/site/Field";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -46,13 +46,13 @@ function ReviewsPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-10 sm:py-16">
       <header className="border-b border-border pb-10 sm:flex sm:items-end sm:justify-between sm:gap-8">
-        <div><p className="text-xs uppercase text-muted-foreground">Get Nailed Beauty Spa · Kind words</p><h1 className="mt-4 font-display text-5xl text-primary sm:text-6xl">From our guests.</h1><p className="mt-4 font-serif text-xl italic text-muted-foreground">Little moments. Beautiful experiences.</p></div>
+        <div><p className="eyebrow text-muted-foreground">Get Nailed Beauty Spa · Kind words</p><h1 className="mt-4 font-display text-5xl text-primary sm:text-6xl">From our guests.</h1><p className="mt-4 font-serif text-xl text-muted-foreground">Little moments. Beautiful experiences.</p></div>
         <Button asChild variant="outline" className="mt-6 h-12 rounded-sm px-6 sm:mt-0"><a href="#share-review"><MessageSquare />Share your experience</a></Button>
       </header>
       <div className="grid gap-4 py-8 sm:grid-cols-2 sm:py-10">
         {[{ name: "Google", url: SALON.googleReviewUrl }, { name: "Yelp", url: SALON.yelpUrl }].map((platform) => (
           <Button key={platform.name} asChild variant="outline" className="group h-auto min-h-24 justify-between whitespace-normal rounded-sm bg-card px-5 py-5 text-left font-normal sm:px-7">
-            <a href={platform.url} target="_blank" rel="noreferrer"><span><span className="text-xs text-muted-foreground">ON {platform.name.toUpperCase()}</span><span className="mt-1 block font-serif text-2xl text-primary">Read & write a review</span></span><ArrowUpRight className="transition-transform motion-safe:group-hover:-translate-y-0.5" /></a>
+            <a href={platform.url} target="_blank" rel="noreferrer"><span><span className="eyebrow text-muted-foreground">On {platform.name}</span><span className="mt-1 block font-serif text-2xl text-primary">Read & write a review</span></span><ArrowUpRight className="transition-transform motion-safe:group-hover:-translate-y-0.5" /></a>
           </Button>
         ))}
       </div>
@@ -70,7 +70,7 @@ function ReviewsPage() {
       </section>
       <div className="mt-12 grid items-start gap-10 border-t border-border pt-10 sm:mt-16 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
         <section>
-          <p className="text-xs uppercase text-muted-foreground">The guest book</p>
+          <p className="eyebrow text-muted-foreground">The guest book</p>
           <h2 className="mt-3 font-serif text-3xl text-primary">Your stories, shared.</h2>
           {site.length === 0 ? (
             <div className="mt-7 border-y border-border py-9"><MessageSquare className="h-6 w-6 text-primary/50" /><p className="mt-4 font-serif text-xl text-primary">Your experience belongs here.</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Be the first to share a little about your visit.</p></div>
@@ -114,18 +114,18 @@ function ReviewForm() {
   function submit(e: FormEvent) {
     e.preventDefault();
     const r = reviewSchema.safeParse({ name, rating, comment });
-    if (!r.success) { const errs: Record<string, string> = {}; for (const i of r.error.issues) errs[String(i.path[0])] ??= i.message; setErrors(errs); return; }
+    if (!r.success) { const errs: Record<string, string> = {}; for (const i of r.error.issues) errs[String(i.path[0])] ??= i.message; setErrors(errs); focusFirstError(e.currentTarget as HTMLFormElement); return; }
     setErrors({});
     m.mutate({ data: r.data });
   }
   return (
     <form onSubmit={submit} noValidate id="share-review" className="h-fit scroll-mt-36 space-y-5 rounded-sm border border-border bg-secondary/50 p-5 sm:p-7">
-      <div><p className="text-xs uppercase text-muted-foreground">A note from you</p><h2 className="mt-3 font-serif text-3xl text-primary">Leave a review</h2></div>
+      <div><p className="eyebrow text-muted-foreground">A note from you</p><h2 className="mt-3 font-serif text-3xl text-primary">Leave a review</h2></div>
       <div>
         <span className="text-sm text-muted-foreground">Your rating</span>
-        <div className="mt-2 flex gap-1" role="radiogroup" aria-label="Rating">
+        <div className="mt-2 flex gap-1" role="group" aria-label="Rating">
           {[1, 2, 3, 4, 5].map((i) => (
-            <Button variant="ghost" key={i} type="button" role="radio" aria-checked={rating === i} aria-label={`${i} stars`} onClick={() => setRating(i)} className="h-11 w-11 rounded-sm p-2 text-primary hover:bg-accent/30">
+            <Button variant="ghost" key={i} type="button" aria-pressed={rating === i} aria-label={`${i} star${i > 1 ? "s" : ""}`} onClick={() => setRating(i)} className="h-11 w-11 rounded-sm p-2 text-primary hover:bg-accent/30">
               <Star className={cn("!h-6 !w-6", i <= rating ? "fill-current" : "opacity-40")} />
             </Button>
           ))}

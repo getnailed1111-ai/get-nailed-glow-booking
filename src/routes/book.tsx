@@ -8,7 +8,7 @@ import { createBooking, getFullSlots } from "@/lib/salon.functions";
 import { bookingSchema } from "@/lib/schemas";
 import { MENU, SALON, type Service } from "@/lib/site";
 import { slotMinutes, slotsFor, toISODate } from "@/lib/slots";
-import { Field, inputCls } from "@/components/site/Field";
+import { Field, inputCls, focusFirstError } from "@/components/site/Field";
 import { StarMark } from "@/components/site/Logo";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -84,7 +84,7 @@ function BookPage() {
   function submit(e: FormEvent) {
     e.preventDefault();
     const r = bookingSchema.safeParse({ ...info, service: service?.name ?? "", date, time });
-    if (!r.success) { const errs: Record<string, string> = {}; for (const i of r.error.issues) errs[String(i.path[0])] ??= i.message; setErrors(errs); return; }
+    if (!r.success) { const errs: Record<string, string> = {}; for (const i of r.error.issues) errs[String(i.path[0])] ??= i.message; setErrors(errs); focusFirstError(e.currentTarget as HTMLFormElement); return; }
     setErrors({});
     m.mutate({ data: r.data });
   }
@@ -94,9 +94,9 @@ function BookPage() {
   if (done) {
     return (
       <div className="mx-auto max-w-xl px-5 py-20 text-center sm:py-28">
-        <StarMark className="mx-auto h-16 w-16 text-primary motion-safe:animate-[spin_20s_linear_infinite]" />
+        <StarMark className="mx-auto h-16 w-16 text-primary" />
         <h1 className="mt-6 font-display text-4xl text-primary">You're booked in</h1>
-        <p className="mt-4 font-serif text-xl italic">Thank you, {info.name}. Your {service?.name} is requested for {prettyDate} at {time}. We'll call {info.phone} to confirm.</p>
+        <p className="mt-4 font-serif text-xl">Thank you, {info.name}. Your {service?.name} is requested for {prettyDate} at {time}. We'll call {info.phone} to confirm.</p>
         <Button className="mt-8 min-h-12 px-8" onClick={() => { bookingStarted.current = false; setDone(false); setStep(0); setService(null); setDate(""); setTime(""); }}>Book another</Button>
       </div>
     );
@@ -107,7 +107,7 @@ function BookPage() {
       <div className="mb-8 border-b border-border pb-8 sm:mb-10">
         <p className="eyebrow text-muted-foreground">Appointments</p>
         <h1 className="mt-3 font-display text-4xl text-primary sm:text-6xl">A little time for you.</h1>
-        <p className="mt-3 font-serif text-xl italic text-muted-foreground">Book your visit at Get Nailed Beauty Spa.</p>
+        <p className="mt-3 font-serif text-xl text-muted-foreground">Book your visit at Get Nailed Beauty Spa.</p>
       </div>
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
       <div className="min-w-0">
@@ -125,9 +125,9 @@ function BookPage() {
         {step === 0 && (
           <section className="mt-7 sm:mt-9">
             <h2 className="mb-5 font-serif text-2xl text-primary">What would you love today?</h2>
-            <div className="flex gap-2 overflow-x-auto pb-3" role="tablist" aria-label="Service categories">
+            <div className="flex gap-2 overflow-x-auto pb-3" role="group" aria-label="Service categories">
               {MENU.map((c) => (
-                <Button variant="ghost" key={c.category} role="tab" aria-selected={cat === c.category} onClick={() => setCat(c.category)} className={cn("h-11 shrink-0 rounded-sm border px-4 text-sm font-normal transition-colors", cat === c.category ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>{c.category}</Button>
+                <Button variant="ghost" key={c.category} aria-pressed={cat === c.category} onClick={() => setCat(c.category)} className={cn("h-11 shrink-0 rounded-sm border px-4 text-sm font-normal transition-colors", cat === c.category ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>{c.category}</Button>
               ))}
             </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -179,7 +179,7 @@ function BookPage() {
               <>
                 <p className="mt-6 text-sm text-muted-foreground">Available times · {prettyDate}</p>
                 {slots.every((s) => s.off) && !full.isLoading ? (
-                  <p className="mt-4 font-serif text-lg italic">No times left this day — please choose another.</p>
+                  <p className="mt-4 font-serif text-lg">No times left this day — please choose another.</p>
                 ) : (
                   <div className={cn("mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5", full.isLoading && "opacity-50")}>
                     {slots.map(({ t, off }) => (

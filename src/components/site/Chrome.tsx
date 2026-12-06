@@ -37,7 +37,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-3">
         <div>
           <Wordmark light />
-          <p className="mt-6 max-w-xs font-serif text-lg italic opacity-80">Life is not perfect, but your nails can be.</p>
+          <p className="mt-6 max-w-xs font-serif text-lg opacity-80">Life is not perfect, but your nails can be.</p>
           <div className="mt-6 flex flex-wrap gap-x-6">
             <a href={SALON.instagramUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center hover:text-accent">Instagram ↗</a>
             <a href={SALON.facebookUrl} target="_blank" rel="noreferrer" className="eyebrow inline-flex min-h-11 items-center hover:text-accent">Facebook ↗</a>
@@ -58,7 +58,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="eyebrow border-t border-primary-foreground/10 py-6 text-center opacity-60">© Get Nailed Beauty Spa · Parker, Colorado · <Link to="/admin" className="inline-flex min-h-11 items-center px-1 hover:text-accent">Owner</Link></p>
+      <p className="eyebrow border-t border-primary-foreground/10 py-6 text-center opacity-60">© Get Nailed Beauty Spa · Parker, Colorado</p>
     </footer>
   );
 }
