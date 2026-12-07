@@ -5,7 +5,8 @@ import { SLOT_CAPACITY, slotsFor } from "./slots";
 import { z } from "zod";
 
 async function takenFor(date: string) {
-  const { data, error } = await publicClient().rpc("booked_times", { _date: date });
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin.rpc("booked_times", { _date: date });
   if (error) { console.error(error); return {} as Record<string, number>; }
   const out: Record<string, number> = {};
   for (const r of data ?? []) out[r.booking_time] = Number(r.n);
@@ -29,7 +30,8 @@ export const getReviews = createServerFn({ method: "GET" }).handler(async () => 
 export const addReview = createServerFn({ method: "POST" })
   .inputValidator((d) => reviewSchema.parse(d))
   .handler(async ({ data }) => {
-    const { error } = await publicClient().from("reviews").insert(data);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("reviews").insert({ ...data, approved: true });
     if (error) { console.error(error); throw new Error("Could not save your review. Please try again."); }
     return { ok: true };
   });

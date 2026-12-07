@@ -31,10 +31,10 @@ use the editor.
 
 ## Project rules
 - Salon content (contact, hours, menu, featured reviews) lives in src/lib/site.ts — single source for all pages.
-- Bookings/reviews are written via server functions (src/lib/salon.functions.ts) using the publishable client + narrow anon RLS; bookings are insert-only from the web.
+- Bookings/reviews are written via server functions (src/lib/salon.functions.ts) using the publishable client + narrow anon RLS; bookings are insert-only from the web; reviews and booked_times use the server-only admin client.
 - Google/Yelp reviews are curated in site.ts plus outbound links, not live API feeds (owner's choice).
 - Brand: 9-nail star mark (src/components/site/Logo.tsx), teal tokens in styles.css; no hard-coded colors.
-- Only the owner signs in (/auth → /_authenticated/admin); no client accounts. First account to sign up becomes admin (trigger on auth.users). Clients are derived from bookings grouped by phone; "Visited" = status completed.
+- Only the owner signs in (/auth → /_authenticated/admin); no client accounts. Admin role is granted only by a manual database change; sign-up never grants it. Slot counts and review inserts go through the server-only admin client. Clients are derived from bookings grouped by phone; "Visited" = status completed.
 - Booking slots come from src/lib/slots.ts (opening hours, SLOT_CAPACITY per time); server re-checks capacity on insert.
 - /book accepts ?service=<exact menu name> to preselect a service.
 - Imported social photos use CDN asset pointers and link to their source posts; this keeps media stable without a live social-feed dependency.

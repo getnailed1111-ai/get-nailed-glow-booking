@@ -75,9 +75,11 @@ function AuthPage() {
           Forgot password?
         </button>
       )}
-      <button type="button" onClick={() => setMode(mode === "up" ? "in" : mode === "reset" ? "in" : "up")} className="eyebrow mx-auto mt-2 flex min-h-11 items-center text-muted-foreground hover:text-primary">
-        {mode === "in" ? "First time? Create the owner account" : "Back to sign in"}
-      </button>
+      {mode !== "in" && (
+        <button type="button" onClick={() => setMode("in")} className="eyebrow mx-auto mt-2 flex min-h-11 items-center text-muted-foreground hover:text-primary">
+          Back to sign in
+        </button>
+      )}
     </div>
   );
 }

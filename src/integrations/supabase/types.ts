@@ -28,6 +28,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_date: string
           booking_time: string
@@ -65,6 +66,7 @@ export type Database = {
           name: string
           rating: number
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           comment: string
@@ -89,6 +91,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
