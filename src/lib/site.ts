@@ -44,14 +44,13 @@ export const MENU: { category: string; items: Service[] }[] = [
   {
     category: "Pedicures",
     items: [
-      { name: "Cosmo Spa Pedicure", price: "$75", duration: "75 min", note: "Choice of Green Tea & Honey (anti-aging, deep moisture), Pearl (brightening, smoothing), Chamomile (soothing, antibacterial) or Onsen (detox, softening)" },
-      { name: "Pamper Me Pedicure", price: "$65", duration: "60 min", note: "Buff calluses, aromatic scrub, leg & foot mask, hot towel wrap, lotion and oil massage, hot stone massage with foot therapy lotion" },
-      { name: "Get Nailed Pedicure", price: "$60", duration: "50 min", note: "Buff calluses, aromatic scrub, oil, hot towel wrap, hot stone massage and hot wrap with foot therapy lotion" },
-      { name: "Power Pedicure", price: "$50", duration: "45 min", note: "Scrub, aromatic lotion and oil massage with hot stone and hot towel" },
-      { name: "Irresistible Pedicure", price: "$45", duration: "35 min", note: "Trim, file & shape, clean cuticle area, scrub, aloe vera lotion massage and hot towel" },
-      // shortcut: prices not given yet, owner to confirm
-      { name: "Jelly Spa Pedicure", price: "Ask in salon", duration: "60 min" },
-      { name: "Footlogix Spa Pedicure", price: "Ask in salon", duration: "60 min" },
+      { name: "Cosmo Spa Pedicure", price: "$75", duration: "75 min", note: "With steam. Choice of Green Tea & Honey (anti-aging, deep moisture), Pearl (brightening, smoothing), Chamomile (soothing, antibacterial) or Onsen (detox, softening)" },
+      { name: "Pamper Me Pedicure", price: "$65", duration: "60 min", note: "With steam. Buff calluses, aromatic scrub, leg & foot mask, hot towel wrap, lotion and oil massage, hot stone massage with foot therapy lotion" },
+      { name: "Get Nailed Pedicure", price: "$60", duration: "50 min", note: "With steam. Buff calluses, aromatic scrub, oil, hot towel wrap, hot stone massage and hot wrap with foot therapy lotion" },
+      { name: "Power Pedicure", price: "$50", duration: "45 min", note: "With steam. Scrub, aromatic lotion and oil massage with hot stone and hot towel" },
+      { name: "Irresistible Pedicure", price: "$45", duration: "35 min", note: "With steam. Trim, file & shape, clean cuticle area, scrub, aloe vera lotion massage and hot towel" },
+      { name: "Jelly Spa Pedicure", price: "$45", duration: "60 min" },
+      { name: "Footlogix Spa Pedicure", price: "$50", duration: "60 min" },
     ],
   },
   {

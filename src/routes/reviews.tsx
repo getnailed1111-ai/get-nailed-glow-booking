@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/seo";
 import { createFileRoute, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -16,9 +17,11 @@ const reviewsQuery = queryOptions({ queryKey: ["reviews"], queryFn: () => getRev
 
 export const Route = createFileRoute("/reviews")({
   head: () => ({
+    links: canonical("/reviews").links,
     meta: [
-      { title: "Reviews · Get Nailed Beauty Spa" },
-      { name: "description", content: "Read what clients say about Get Nailed Beauty Spa in Parker, CO, and share your own experience." },
+      ...canonical("/reviews").meta,
+      { title: "Reviews · Get Nailed Beauty Spa in Parker, CO" },
+      { name: "description", content: "Read what guests say about Get Nailed Beauty Spa, a luxury nail salon in Parker, CO, and share your own experience on Google or Yelp." },
       { property: "og:title", content: "Reviews · Get Nailed Beauty Spa" },
       { property: "og:description", content: "Client reviews from Google, Yelp and our guests." },
       { property: "og:type", content: "website" },

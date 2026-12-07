@@ -20,7 +20,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link to="/book" className="eyebrow inline-flex min-h-11 shrink-0 items-center justify-center bg-primary px-3 text-primary-foreground transition-colors hover:bg-deep sm:px-5">Book now</Link>
+        <Link to="/book" className="eyebrow inline-flex min-h-11 shrink-0 items-center justify-center bg-primary px-3 text-primary-foreground press hover:bg-deep sm:px-5">Book now</Link>
       </div>
       <nav className="flex justify-center gap-2 border-t border-border/60 md:hidden">
         {NAV.map((n) => (

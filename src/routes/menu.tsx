@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight, Clock3, Sparkles } from "lucide-react";
@@ -8,9 +9,11 @@ import pedicure from "@/assets/spa-pedicure.jpg";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
+    links: canonical("/menu").links,
     meta: [
-      { title: "Spa Menu & Prices · Get Nailed Beauty Spa" },
-      { name: "description", content: "Explore manicures, Cosmo Spa pedicures, kids services, nail art and waxing at Get Nailed Beauty Spa in Parker, CO." },
+      ...canonical("/menu").meta,
+      { title: "Nail Salon Menu & Prices in Parker, CO · Get Nailed" },
+      { name: "description", content: "Manicure, gel, dip, spa pedicure and waxing prices at Get Nailed Beauty Spa in Parker, CO, near Lone Tree, Castle Rock and Denver." },
       { property: "og:title", content: "Spa Menu · Get Nailed Beauty Spa" },
       { property: "og:description", content: "Find your next manicure or spa pedicure and choose your treatment online." },
       { property: "og:type", content: "website" },

@@ -66,7 +66,7 @@ function AuthPage() {
       <form onSubmit={submit} className="mt-10 space-y-5">
         <Field label="Email"><input className={inputCls} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></Field>
         {mode !== "reset" && <Field label="Password"><input className={inputCls} type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === "in" ? "current-password" : "new-password"} /></Field>}
-        <button disabled={busy} className="eyebrow min-h-12 w-full bg-primary py-4 text-primary-foreground hover:bg-deep disabled:opacity-60">
+        <button disabled={busy} className="eyebrow press min-h-12 w-full bg-primary py-4 text-primary-foreground hover:bg-deep disabled:opacity-60">
           {busy ? "Please wait…" : mode === "in" ? "Sign in" : mode === "up" ? "Create account" : "Send reset link"}
         </button>
       </form>

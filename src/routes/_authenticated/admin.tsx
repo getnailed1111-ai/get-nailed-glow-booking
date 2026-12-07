@@ -155,7 +155,7 @@ function BookingList({ rows, empty }: { rows: BookingRow[]; empty: string }) {
 }
 
 function Action({ children, onClick, primary }: { children: React.ReactNode; onClick: () => void; primary?: boolean }) {
-  return <button onClick={onClick} className={cn("eyebrow inline-flex min-h-11 items-center gap-1 border px-4 py-2 transition-colors", primary ? "border-primary bg-primary text-primary-foreground hover:bg-deep" : "border-border hover:border-primary hover:text-primary")}>{children}</button>;
+  return <button onClick={onClick} className={cn("eyebrow inline-flex min-h-11 items-center gap-1 border px-4 py-2 press", primary ? "border-primary bg-primary text-primary-foreground hover:bg-deep" : "border-border hover:border-primary hover:text-primary")}>{children}</button>;
 }
 
 function ClientList({ rows, search }: { rows: BookingRow[]; search: string }) {
@@ -204,7 +204,7 @@ function AddVisitForm({ onDone }: { onDone: () => void }) {
       <Field label="Date"><input type="date" required className={inputCls} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></Field>
       <Field label="Time (optional)"><input className={inputCls} value={f.time} onChange={(e) => setF({ ...f, time: e.target.value })} placeholder="2:00pm" /></Field>
       <Field label="Notes (optional)"><input className={inputCls} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} placeholder="Color used, preferences…" /></Field>
-      <button disabled={m.isPending} className="eyebrow bg-primary px-6 py-3 text-primary-foreground hover:bg-deep disabled:opacity-60 sm:col-span-3 sm:justify-self-start">{m.isPending ? "Saving…" : "Save visit"}</button>
+      <button disabled={m.isPending} className="eyebrow press bg-primary px-6 py-3 text-primary-foreground hover:bg-deep disabled:opacity-60 sm:col-span-3 sm:justify-self-start">{m.isPending ? "Saving…" : "Save visit"}</button>
     </form>
   );
 }

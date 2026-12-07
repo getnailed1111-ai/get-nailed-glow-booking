@@ -84,7 +84,7 @@ function ResetPasswordPage() {
           <form onSubmit={submit} className="mt-10 space-y-5">
             <Field label="New password"><input className={inputCls} type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" /></Field>
             <Field label="Confirm new password"><input className={inputCls} type="password" required minLength={6} value={confirmation} onChange={(e) => setConfirmation(e.target.value)} autoComplete="new-password" /></Field>
-            <button disabled={busy} className="eyebrow min-h-12 w-full bg-primary py-4 text-primary-foreground hover:bg-deep disabled:opacity-60">
+            <button disabled={busy} className="eyebrow press min-h-12 w-full bg-primary py-4 text-primary-foreground hover:bg-deep disabled:opacity-60">
               {busy ? "Updating…" : "Update password"}
             </button>
           </form>

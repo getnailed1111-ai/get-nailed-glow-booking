@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -16,9 +17,11 @@ import floralNails from "@/assets/instagram-floral-nails.jpg.asset.json";
 
 export const Route = createFileRoute("/book")({
   head: () => ({
+    links: canonical("/book").links,
     meta: [
-      { title: "Book an Appointment · Get Nailed Beauty Spa" },
-      { name: "description", content: "Choose your service, day and time online at Get Nailed Beauty Spa in Parker, CO." },
+      ...canonical("/book").meta,
+      { title: "Book a Nail Appointment in Parker, CO · Get Nailed" },
+      { name: "description", content: "Book a manicure, spa pedicure or waxing online at Get Nailed Beauty Spa in Parker, CO. Choose your service, day and time in under a minute." },
       { property: "og:title", content: "Book · Get Nailed Beauty Spa" },
       { property: "og:description", content: "Choose your service, day and time online." },
       { property: "og:type", content: "website" },
@@ -141,7 +144,7 @@ function BookPage() {
                     }
                     setService(s);
                     setStep(1);
-                  }} aria-pressed={sel} className={cn("group relative block h-full min-h-36 whitespace-normal rounded-sm border bg-card p-5 text-left font-normal transition-colors hover:border-primary hover:bg-secondary/40", sel ? "border-primary ring-1 ring-primary" : "border-border")}>
+                  }} aria-pressed={sel} className={cn("group relative block h-full min-h-36 whitespace-normal rounded-sm border bg-card p-5 text-left font-normal press hover:border-primary hover:bg-secondary/40", sel ? "border-primary ring-1 ring-primary" : "border-border")}>
                     <span className="flex items-start justify-between gap-3"><span className="font-serif text-xl">{s.name}</span><span className="shrink-0 text-base font-medium text-primary">{s.price}</span></span>
                     {s.note && <span className="mt-1 block text-sm text-muted-foreground">{s.note}</span>}
                     <span className="mt-4 flex items-center justify-between text-xs text-muted-foreground"><span className="inline-flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5" />{s.duration}</span><ArrowRight className="h-4 w-4" /></span>
@@ -167,7 +170,7 @@ function BookPage() {
                     }
                     setDate(iso);
                     setTime("");
-                  }} aria-pressed={sel} aria-label={d.toDateString()} className={cn("flex h-auto w-[72px] shrink-0 flex-col items-center gap-0 rounded-sm border px-2 py-4 font-normal transition-colors", sel ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary")}>
+                  }} aria-pressed={sel} aria-label={d.toDateString()} className={cn("flex h-auto w-[72px] shrink-0 flex-col items-center gap-0 rounded-sm border px-2 py-4 font-normal press", sel ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary")}>
                     <span className="text-xs">{d.toLocaleDateString("en-US", { weekday: "short" })}</span>
                     <span className="mt-1 font-display text-2xl">{d.getDate()}</span>
                     <span className="text-xs opacity-70">{d.toLocaleDateString("en-US", { month: "short" })}</span>
@@ -183,7 +186,7 @@ function BookPage() {
                 ) : (
                   <div className={cn("mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5", full.isLoading && "opacity-50")}>
                     {slots.map(({ t, off }) => (
-                      <Button variant="ghost" key={t} type="button" disabled={off} onClick={() => { setTime(t); setStep(2); }} aria-pressed={time === t} className={cn("h-12 rounded-sm border px-2 text-sm font-normal transition-colors", time === t ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary", off && "cursor-not-allowed line-through opacity-40 hover:border-border")}>{t}</Button>
+                      <Button variant="ghost" key={t} type="button" disabled={off} onClick={() => { setTime(t); setStep(2); }} aria-pressed={time === t} className={cn("h-12 rounded-sm border px-2 text-sm font-normal press", time === t ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary", off && "cursor-not-allowed line-through opacity-40 hover:border-border")}>{t}</Button>
                     ))}
                   </div>
                 )}
