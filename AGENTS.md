@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Salon content (contact, hours, menu, featured reviews) lives in src/lib/site.ts — single source for all pages.
+- Salon contact, FAQs and featured reviews live in src/lib/site.ts. Menu, prices and opening hours are owner-edited in /admin (Menu & hours tab) and stored in the `site_content` table (row key `main`); site.ts MENU and slots.ts DEFAULT_HOURS are the fallback until the first save. Read them with useSiteContent(), never MENU directly.
 - Bookings/reviews are written via server functions (src/lib/salon.functions.ts) using the publishable client + narrow anon RLS; bookings are insert-only from the web; reviews and booked_times use the server-only admin client.
 - Google/Yelp reviews are curated in site.ts plus outbound links, not live API feeds (owner's choice).
 - Brand: 9-nail star mark (src/components/site/Logo.tsx), teal tokens in styles.css; no hard-coded colors.

@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Wordmark } from "./Logo";
 import { SALON } from "@/lib/site";
+import { useSiteContent } from "@/hooks/use-site-content";
+import { hoursLines } from "@/lib/content";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -32,6 +34,7 @@ export function Header() {
 }
 
 export function Footer() {
+  const { hours } = useSiteContent();
   return (
     <footer className="bg-deep text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-3">
@@ -52,7 +55,7 @@ export function Footer() {
         <div>
           <p className="eyebrow text-accent">Hours</p>
           <ul className="mt-4 space-y-2">
-            {SALON.hours.map((h) => (
+            {hoursLines(hours).map((h) => (
               <li key={h.days} className="flex justify-between gap-4 border-b border-primary-foreground/10 pb-2"><span>{h.days}</span><span className="opacity-80">{h.time}</span></li>
             ))}
           </ul>

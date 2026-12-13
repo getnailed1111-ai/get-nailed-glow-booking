@@ -3,6 +3,20 @@ import { publicClient } from "./reviews.server";
 import { bookingSchema, reviewSchema } from "./schemas";
 import { SLOT_CAPACITY, slotsFor } from "./slots";
 import { z } from "zod";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { DEFAULT_CONTENT, contentSchema, type SiteContent } from "./content";
+
+/** The owner's saved menu and hours; the defaults in site.ts/slots.ts until the first save or if the table is missing. */
+export async function loadContent(): Promise<SiteContent> {
+  // site_content is created in Lovable; the generated types may not list it yet.
+  const sb = publicClient() as unknown as SupabaseClient;
+  const { data, error } = await sb.from("site_content").select("value").eq("key", "main").maybeSingle();
+  if (error) { if (error.code !== "PGRST205") console.error(error); return DEFAULT_CONTENT; } // PGRST205: table not created yet
+  const parsed = contentSchema.safeParse(data?.value);
+  return parsed.success ? (parsed.data as SiteContent) : DEFAULT_CONTENT;
+}
+
+export const getSiteContent = createServerFn({ method: "GET" }).handler(() => loadContent());
 
 async function takenFor(date: string) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -39,7 +53,8 @@ export const addReview = createServerFn({ method: "POST" })
 export const createBooking = createServerFn({ method: "POST" })
   .inputValidator((d) => bookingSchema.parse(d))
   .handler(async ({ data }) => {
-    if (!slotsFor(data.date).includes(data.time)) throw new Error("That time is outside our opening hours.");
+    const { hours } = await loadContent();
+    if (!slotsFor(data.date, hours).includes(data.time)) throw new Error("That time is outside our opening hours.");
     const taken = await takenFor(data.date);
     if ((taken[data.time] ?? 0) >= SLOT_CAPACITY) throw new Error("Sorry, that time was just booked. Please pick another.");
     const { error } = await publicClient().from("bookings").insert({

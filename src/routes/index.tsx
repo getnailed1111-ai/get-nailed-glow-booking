@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import hero from "@/assets/spa-hands.jpg";
 import pedicure from "@/assets/spa-pedicure.jpg";
 import { StarMark } from "@/components/site/Logo";
-import { CURATED_REVIEWS, MENU, SALON } from "@/lib/site";
+import { CURATED_REVIEWS, SALON } from "@/lib/site";
+import { siteContentQuery, useSiteContent } from "@/hooks/use-site-content";
 import { Stars } from "@/components/site/Stars";
 import goldfoil from "@/assets/gallery-goldfoil.jpg";
 import hygiene from "@/assets/hygiene-branded.jpg";
@@ -39,9 +40,10 @@ const GALLERY = [
 const RITUAL = ["Soak", "Shape", "Ritual", "Massage"];
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(siteContentQuery),
+  head: ({ loaderData }) => ({
     links: canonical("/").links,
-    scripts: [nailSalonJsonLd()],
+    scripts: [nailSalonJsonLd(loaderData)],
     meta: [
       ...canonical("/").meta,
       { title: "Get Nailed Beauty Spa · Luxury Nail Salon in Parker, CO" },
@@ -56,7 +58,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const pedis = MENU.find((m) => m.category === "Pedicures")?.items ?? [];
+  const { menu } = useSiteContent();
+  const pedis = menu.find((m) => m.category === "Pedicures")?.items ?? [];
   return (
     <>
       <section className="relative overflow-hidden bg-deep text-primary-foreground">

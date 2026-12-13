@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { contentSchema } from "./content";
 
 type Ctx = { supabase: { rpc: (fn: "has_role", args: { _user_id: string; _role: "admin" }) => PromiseLike<{ data: boolean | null }> }; userId: string };
 async function assertAdmin(ctx: Ctx) {
@@ -59,5 +61,22 @@ export const addVisit = createServerFn({ method: "POST" })
       booking_time: data.time, notes: data.notes || null, status: "completed",
     });
     if (error) throw new Error("Could not save the visit.");
+    return { ok: true };
+  });
+
+export const saveSiteContent = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => contentSchema.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context as unknown as Ctx);
+    // Row-level security also limits writes to admins; site_content may be missing from the generated types.
+    const sb = context.supabase as unknown as SupabaseClient;
+    const { error } = await sb.from("site_content").upsert({ key: "main", value: data, updated_at: new Date().toISOString() });
+    if (error) {
+      console.error(error);
+      throw new Error(error.code === "42P01" || error.code === "PGRST205"
+        ? "The site_content table isn't set up yet. Ask Lovable to create it (see the guide)."
+        : "Could not save. Please try again.");
+    }
     return { ok: true };
   });

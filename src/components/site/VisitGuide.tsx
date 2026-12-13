@@ -2,9 +2,12 @@ import { Clock3, Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { SALON, VISIT_FAQS } from "@/lib/site";
+import { useSiteContent } from "@/hooks/use-site-content";
+import { hoursLines } from "@/lib/content";
 import { Reveal } from "./Reveal";
 
 export function VisitGuide() {
+  const { hours } = useSiteContent();
   return (
     <>
       <section className="border-b border-border bg-background py-16 md:py-24" aria-labelledby="questions-heading">
@@ -45,7 +48,7 @@ export function VisitGuide() {
               <Clock3 className="h-6 w-6 text-primary" aria-hidden="true" />
               <h3 className="mt-4 font-serif text-2xl text-primary">Opening hours</h3>
               <dl className="mt-3 space-y-3 text-sm">
-                {SALON.hours.map((h) => (
+                {hoursLines(hours).map((h) => (
                   <div key={h.days} className="flex flex-wrap justify-between gap-x-4 gap-y-1"><dt className="text-muted-foreground">{h.days}</dt><dd className="text-foreground">{h.time}</dd></div>
                 ))}
               </dl>

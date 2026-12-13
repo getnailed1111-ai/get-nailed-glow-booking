@@ -3,11 +3,13 @@ import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/r
 import { useServerFn } from "@tanstack/react-start";
 import { useMemo, useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { CalendarDays, Check, LogOut, Phone, Plus, Undo2, Users, X } from "lucide-react";
+import { CalendarDays, Check, ListOrdered, LogOut, Phone, Plus, Undo2, Users, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { addVisit, amIAdmin, listBookings, setBookingStatus, type STATUSES } from "@/lib/admin.functions";
 import { summarizeClients, type BookingRow } from "@/lib/clients";
-import { ALL_SERVICES } from "@/lib/site";
+import { allServices } from "@/lib/content";
+import { useSiteContent } from "@/hooks/use-site-content";
+import { ContentEditor } from "@/components/admin/ContentEditor";
 import { slotMinutes, toISODate } from "@/lib/slots";
 import { Field, inputCls } from "@/components/site/Field";
 import { cn } from "@/lib/utils";
@@ -46,7 +48,7 @@ function AdminPage() {
   const admin = useQuery({ queryKey: ["am-admin"], queryFn: () => checkAdmin() });
   const bookingsQ = queryOptions({ queryKey: ["admin-bookings"], queryFn: () => fetchBookings(), enabled: !!admin.data?.admin });
   const bookings = useQuery(bookingsQ);
-  const [tab, setTab] = useState<"upcoming" | "all" | "clients">("upcoming");
+  const [tab, setTab] = useState<"upcoming" | "all" | "clients" | "content">("upcoming");
   const [search, setSearch] = useState("");
   const [adding, setAdding] = useState(false);
 
@@ -90,7 +92,7 @@ function AdminPage() {
       </div>
 
       <div className="mt-10 flex flex-wrap items-center gap-2">
-        {([["upcoming", "Upcoming", CalendarDays], ["all", "All appointments", CalendarDays], ["clients", "Clients", Users]] as const).map(([k, l, Icon]) => (
+        {([["upcoming", "Upcoming", CalendarDays], ["all", "All appointments", CalendarDays], ["clients", "Clients", Users], ["content", "Menu & hours", ListOrdered]] as const).map(([k, l, Icon]) => (
           <button key={k} onClick={() => setTab(k)} aria-pressed={tab === k} className={cn("eyebrow inline-flex min-h-11 items-center gap-2 border px-4 py-2", tab === k ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}><Icon className="h-3.5 w-3.5" />{l}</button>
         ))}
         <input placeholder="Search name or phone" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search name or phone" className="ml-auto min-h-11 w-full border border-input bg-card px-4 py-2 text-sm sm:w-64" />
@@ -104,6 +106,7 @@ function AdminPage() {
           {tab === "upcoming" && <BookingList rows={upcoming} empty="No upcoming appointments." />}
           {tab === "all" && <BookingList rows={rows.filter(match).sort((a, b) => b.booking_date.localeCompare(a.booking_date) || byTime(a, b))} empty="No appointments yet." />}
           {tab === "clients" && <ClientList rows={rows} search={q} />}
+          {tab === "content" && <ContentEditor />}
         </div>
       )}
     </div>
@@ -189,7 +192,8 @@ function ClientList({ rows, search }: { rows: BookingRow[]; search: string }) {
 function AddVisitForm({ onDone }: { onDone: () => void }) {
   const qc = useQueryClient();
   const save = useServerFn(addVisit);
-  const [f, setF] = useState({ name: "", phone: "", service: ALL_SERVICES[0] ?? "", date: toISODate(new Date()), time: "", notes: "" });
+  const services = allServices(useSiteContent().menu);
+  const [f, setF] = useState({ name: "", phone: "", service: services[0] ?? "", date: toISODate(new Date()), time: "", notes: "" });
   const m = useMutation({
     mutationFn: save,
     onSuccess: () => { toast.success("Visit saved"); qc.invalidateQueries({ queryKey: ["admin-bookings"] }); onDone(); },
@@ -200,7 +204,7 @@ function AddVisitForm({ onDone }: { onDone: () => void }) {
     <form onSubmit={submit} className="mt-6 grid gap-4 border border-border bg-card p-6 sm:grid-cols-3">
       <Field label="Client name"><input required className={inputCls} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
       <Field label="Phone"><input required minLength={7} className={inputCls} value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></Field>
-      <Field label="Service"><select className={inputCls} value={f.service} onChange={(e) => setF({ ...f, service: e.target.value })}>{ALL_SERVICES.map((s) => <option key={s}>{s}</option>)}</select></Field>
+      <Field label="Service"><select className={inputCls} value={f.service} onChange={(e) => setF({ ...f, service: e.target.value })}>{services.map((s) => <option key={s}>{s}</option>)}</select></Field>
       <Field label="Date"><input type="date" required className={inputCls} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></Field>
       <Field label="Time (optional)"><input className={inputCls} value={f.time} onChange={(e) => setF({ ...f, time: e.target.value })} placeholder="2:00pm" /></Field>
       <Field label="Notes (optional)"><input className={inputCls} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} placeholder="Color used, preferences…" /></Field>

@@ -2,7 +2,8 @@ import { canonical } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight, Clock3, Sparkles } from "lucide-react";
-import { MENU, PEDICURE_INCLUDES, SALON } from "@/lib/site";
+import { PEDICURE_INCLUDES, SALON } from "@/lib/site";
+import { useSiteContent } from "@/hooks/use-site-content";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
 import pedicure from "@/assets/spa-pedicure.jpg";
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/menu")({
 });
 
 function MenuPage() {
+  const { menu } = useSiteContent();
   const menuViewed = useRef(false);
   useEffect(() => {
     if (menuViewed.current) return;
@@ -45,11 +47,11 @@ function MenuPage() {
       </section>
       <div className="border-b border-border bg-background">
         <nav aria-label="Menu categories" className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3 sm:gap-6">
-          {MENU.map((cat) => <Button key={cat.category} asChild variant="ghost" className="h-11 shrink-0 rounded-sm px-3 font-normal"><a href={`#menu-${cat.category.toLowerCase()}`}>{cat.category}</a></Button>)}
+          {menu.map((cat) => <Button key={cat.category} asChild variant="ghost" className="h-11 shrink-0 rounded-sm px-3 font-normal"><a href={`#menu-${cat.category.toLowerCase()}`}>{cat.category}</a></Button>)}
         </nav>
       </div>
       <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
-        {MENU.map((cat, index) => (
+        {menu.map((cat, index) => (
           <section id={`menu-${cat.category.toLowerCase()}`} key={cat.category} className="scroll-mt-36 border-b border-border py-10 first:pt-0 last:border-0 sm:grid sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-10 sm:py-14 lg:grid-cols-[280px_minmax(0,1fr)]">
             <Reveal>
               <p className="text-xs text-muted-foreground">0{index + 1} / The collection</p>

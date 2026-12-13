@@ -7,7 +7,9 @@ import { toast } from "sonner";
 import { ArrowRight, CalendarDays, Check, ChevronLeft, Clock3, Phone, Sparkles } from "lucide-react";
 import { createBooking, getFullSlots } from "@/lib/salon.functions";
 import { bookingSchema } from "@/lib/schemas";
-import { MENU, SALON, type Service } from "@/lib/site";
+import { SALON, type Service } from "@/lib/site";
+import type { MenuCategory } from "@/lib/content";
+import { useSiteContent } from "@/hooks/use-site-content";
 import { slotMinutes, slotsFor, toISODate } from "@/lib/slots";
 import { Field, inputCls, focusFirstError } from "@/components/site/Field";
 import { StarMark } from "@/components/site/Logo";
@@ -33,9 +35,9 @@ export const Route = createFileRoute("/book")({
   component: BookPage,
 });
 
-function findService(name?: string) {
+function findService(menu: MenuCategory[], name?: string) {
   if (!name) return null;
-  for (const c of MENU) { const s = c.items.find((i) => i.name === name); if (s) return { cat: c.category, s }; }
+  for (const c of menu) { const s = c.items.find((i) => i.name === name); if (s) return { cat: c.category, s }; }
   return null;
 }
 
@@ -43,9 +45,10 @@ const STEPS = ["Service", "Day & time", "Your details"] as const;
 
 function BookPage() {
   const { service: preset } = Route.useSearch();
-  const initial = findService(preset);
+  const { menu, hours } = useSiteContent();
+  const initial = findService(menu, preset);
   const [step, setStep] = useState(initial ? 1 : 0);
-  const [cat, setCat] = useState(initial?.cat ?? MENU[0]?.category ?? "");
+  const [cat, setCat] = useState(initial?.cat ?? menu[0]?.category ?? "");
   const [service, setService] = useState<Service | null>(initial?.s ?? null);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
@@ -71,8 +74,8 @@ function BookPage() {
     if (!date || !now) return [];
     const isToday = date === toISODate(now);
     const nowMin = now.getHours() * 60 + now.getMinutes() + 30;
-    return slotsFor(date).map((t) => ({ t, off: (isToday && slotMinutes(t) < nowMin) || (full.data ?? []).includes(t) }));
-  }, [date, now, full.data]);
+    return slotsFor(date, hours).map((t) => ({ t, off: (isToday && slotMinutes(t) < nowMin) || (full.data ?? []).includes(t) }));
+  }, [date, now, full.data, hours]);
 
   const save = useServerFn(createBooking);
   const m = useMutation({
@@ -129,12 +132,12 @@ function BookPage() {
           <section className="mt-7 sm:mt-9">
             <h2 className="mb-5 font-serif text-2xl text-primary">What would you love today?</h2>
             <div className="flex gap-2 overflow-x-auto pb-3" role="group" aria-label="Service categories">
-              {MENU.map((c) => (
+              {menu.map((c) => (
                 <Button variant="ghost" key={c.category} aria-pressed={cat === c.category} onClick={() => setCat(c.category)} className={cn("h-11 shrink-0 rounded-sm border px-4 text-sm font-normal transition-colors", cat === c.category ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>{c.category}</Button>
               ))}
             </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {MENU.find((c) => c.category === cat)?.items.map((s) => {
+              {menu.find((c) => c.category === cat)?.items.map((s) => {
                 const sel = service?.name === s.name;
                 return (
                   <Button variant="ghost" key={s.name} type="button" onClick={() => {

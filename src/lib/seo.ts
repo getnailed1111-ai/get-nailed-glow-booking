@@ -1,4 +1,5 @@
-import { MENU, SALON } from "@/lib/site";
+import { SALON } from "@/lib/site";
+import { DEFAULT_CONTENT, openingHoursSpec, type SiteContent } from "@/lib/content";
 
 /** Public origin of the site. Switch this when the salon's own domain points at the new site. */
 export const SITE_URL = "https://getnailedspa.com";
@@ -20,18 +21,8 @@ export function canonical(path: string) {
   return { links: [{ rel: "canonical", href }], meta: [{ property: "og:url", content: href }] };
 }
 
-const DAY_TIMES: { days: string[]; opens: string; closes: string }[] = [
-  {
-    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    opens: "09:30",
-    closes: "19:00",
-  },
-  { days: ["Saturday"], opens: "09:30", closes: "18:00" },
-  { days: ["Sunday"], opens: "10:00", closes: "17:00" },
-];
-
 /** NailSalon structured data for the home page, built from the same salon facts the page shows. */
-export function nailSalonJsonLd() {
+export function nailSalonJsonLd(content: SiteContent = DEFAULT_CONTENT) {
   const data = {
     "@context": "https://schema.org",
     "@type": "NailSalon",
@@ -51,7 +42,7 @@ export function nailSalonJsonLd() {
     },
     hasMap: SALON.mapsUrl,
     areaServed: SERVICE_AREA.map((name) => ({ "@type": "City", name: `${name}, CO` })),
-    openingHoursSpecification: DAY_TIMES.map((d) => ({
+    openingHoursSpecification: openingHoursSpec(content.hours).map((d) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: d.days,
       opens: d.opens,
@@ -61,7 +52,7 @@ export function nailSalonJsonLd() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Nail and spa services",
-      itemListElement: MENU.filter((c) => c.category !== "Add-ons").map((c) => ({
+      itemListElement: content.menu.filter((c) => c.category !== "Add-ons").map((c) => ({
         "@type": "OfferCatalog",
         name: c.category,
         itemListElement: c.items.map((s) => {

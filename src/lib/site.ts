@@ -5,11 +5,6 @@ export const SALON = {
   phone: "(303) 594-0242",
   phoneHref: "tel:+13035940242",
   email: "gnbs@getnailedbeautyspa.com",
-  hours: [
-    { days: "Monday – Friday", time: "9:30am – 7pm" },
-    { days: "Saturday", time: "9:30am – 6pm" },
-    { days: "Sunday", time: "10am – 5pm" },
-  ],
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Get+Nailed+Beauty+Spa+10417+S+Parker+Rd+Parker+CO",
   googleReviewUrl: "https://www.google.com/maps/search/?api=1&query=Get+Nailed+Beauty+Spa+Parker+CO",
   facebookUrl: "https://www.facebook.com/GETNAILEDllc",

@@ -1,9 +1,12 @@
-// Opening hours in minutes from midnight, by JS weekday (0 = Sunday).
-const HOURS: Record<number, [number, number]> = {
-  0: [600, 1020], // Sun 10:00–17:00
-  1: [570, 1140], 2: [570, 1140], 3: [570, 1140], 4: [570, 1140], 5: [570, 1140], // Mon–Fri 9:30–19:00
-  6: [570, 1080], // Sat 9:30–18:00
-};
+/** Opening hours in minutes from midnight, indexed by JS weekday (0 = Sunday); null = closed. */
+export type WeekHours = ([number, number] | null)[];
+
+// Defaults until the owner saves hours in /admin.
+export const DEFAULT_HOURS: WeekHours = [
+  [600, 1020], // Sun 10:00–17:00
+  [570, 1140], [570, 1140], [570, 1140], [570, 1140], [570, 1140], // Mon–Fri 9:30–19:00
+  [570, 1080], // Sat 9:30–18:00
+];
 export const SLOT_CAPACITY = 3; // chairs that can start at the same time
 export const LAST_START_BEFORE_CLOSE = 60;
 
@@ -14,9 +17,9 @@ export function fmtTime(min: number) {
 }
 
 /** All start times for a YYYY-MM-DD date, every 30 min, last start one hour before closing. */
-export function slotsFor(date: string): string[] {
+export function slotsFor(date: string, week: WeekHours = DEFAULT_HOURS): string[] {
   const d = new Date(`${date}T12:00:00`);
-  const hours = HOURS[d.getDay()];
+  const hours = week[d.getDay()];
   if (!hours) return [];
   const out: string[] = [];
   for (let t = hours[0]; t <= hours[1] - LAST_START_BEFORE_CLOSE; t += 30) out.push(fmtTime(t));
