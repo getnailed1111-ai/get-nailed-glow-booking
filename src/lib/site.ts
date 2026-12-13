@@ -32,6 +32,7 @@ export const MENU: { category: string; items: Service[] }[] = [
     items: [
       { name: "Irresistible Manicure", price: "$25", duration: "30 min", note: "Trim, file & shape, clean cuticle area, scrub, aromatic lotion, hot towel and polish" },
       { name: "Irresistible with Gel", price: "$45", duration: "45 min" },
+      { name: "Dazzle Dry Manicure", price: "$40", duration: "45 min", note: "Fast-drying, non-toxic, cruelty-free polish" },
       { name: "Dip Manicure", price: "$60", duration: "60 min" },
       { name: "Dip Manicure with Tips", price: "$75", duration: "75 min" },
       { name: "Gel-X Extension", price: "$80", duration: "75 min" },
@@ -49,16 +50,17 @@ export const MENU: { category: string; items: Service[] }[] = [
       { name: "Get Nailed Pedicure", price: "$60", duration: "50 min", note: "With steam. Buff calluses, aromatic scrub, oil, hot towel wrap, hot stone massage and hot wrap with foot therapy lotion" },
       { name: "Power Pedicure", price: "$50", duration: "45 min", note: "With steam. Scrub, aromatic lotion and oil massage with hot stone and hot towel" },
       { name: "Irresistible Pedicure", price: "$45", duration: "35 min", note: "With steam. Trim, file & shape, clean cuticle area, scrub, aloe vera lotion massage and hot towel" },
-      { name: "Jelly Spa Pedicure", price: "$45", duration: "60 min" },
-      { name: "Footlogix Spa Pedicure", price: "$50", duration: "60 min" },
+      { name: "Volcano Spa Pedicure", price: "$95", duration: "75 min" },
+      { name: "Jelly Spa Pedicure", price: "$80", duration: "60 min" },
+      { name: "Footlogix Spa Pedicure", price: "$70", duration: "60 min" },
     ],
   },
   {
     category: "Combos",
     items: [
-      { name: "Irresistible Combo", price: "$70", duration: "65 min", note: "Irresistible Manicure + Irresistible Pedicure" },
-      { name: "Irresistible Combo with Gel Mani", price: "$90", duration: "80 min" },
-      { name: "Kids Mani Pedi Combo", price: "$45", duration: "50 min", note: "Under 12" },
+      { name: "Irresistible Combo", price: "$65", duration: "65 min", note: "Irresistible Manicure + Irresistible Pedicure" },
+      { name: "Irresistible Combo with Gel Manicure", price: "$85", duration: "80 min" },
+      { name: "Kids Manicure & Pedicure Combo", price: "$45", duration: "50 min", note: "Under 12" },
     ],
   },
   {
@@ -71,9 +73,10 @@ export const MENU: { category: string; items: Service[] }[] = [
   {
     category: "Add-ons",
     items: [
-      { name: "Gel Polish (Mani or Pedi)", price: "+$20", duration: "+15 min" },
-      { name: "CND Vinylux / OPI Infinite Shine", price: "+$10", duration: "+10 min" },
-      { name: "Keratin Dip (Mani or Pedi)", price: "+$10 / $15", duration: "+15 min" },
+      { name: "Gel Polish (Manicure or Pedicure)", price: "+$20", duration: "+15 min" },
+      { name: "CND Vinylux", price: "+$10", duration: "+10 min" },
+      { name: "OPI Infinite Shine", price: "+$5", duration: "+10 min" },
+      { name: "Keratin Dip (Manicure or Pedicure)", price: "+$10 / $15", duration: "+15 min" },
       { name: "Nail Art", price: "+$5 – $10+", duration: "+15 min" },
     ],
   },
