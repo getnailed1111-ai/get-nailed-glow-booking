@@ -1,16 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import hero from "@/assets/spa-hands.jpg";
-import pedicure from "@/assets/spa-pedicure.jpg";
+import pedicure from "@/assets/real-pedicure-row.jpg";
 import { StarMark } from "@/components/site/Logo";
 import { CURATED_REVIEWS, SALON } from "@/lib/site";
 import { siteContentQuery, useSiteContent } from "@/hooks/use-site-content";
 import { Stars } from "@/components/site/Stars";
-import goldfoil from "@/assets/gallery-goldfoil.jpg";
+import interiorCircle from "@/assets/real-interior-circle.jpg";
 import hygiene from "@/assets/hygiene-branded.jpg";
-import floralNails from "@/assets/instagram-floral-nails.jpg.asset.json";
-import manicureCare from "@/assets/instagram-manicure-care.jpg.asset.json";
-import pedicureSoak from "@/assets/instagram-pedicure-soak.jpg.asset.json";
-import spaCare from "@/assets/instagram-spa-care.jpg.asset.json";
+import nailArt from "@/assets/real-nail-art.jpg";
+import polishWall from "@/assets/real-polish-wall.jpg";
+import pedicureDetail from "@/assets/real-pedicure-detail.jpg";
+import pedicureWide from "@/assets/real-pedicure-wide.jpg";
+import loungeFountain from "@/assets/real-lounge-fountain.jpg";
 import { ArrowUpRight, Droplets, Leaf, Package, ShieldCheck, Sparkles, Wind } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/site/Reveal";
@@ -30,11 +31,11 @@ const TRUST = ["Hospital-grade sterilization", "Single-use files & buffers", "Di
 
 
 const GALLERY = [
-  { src: floralNails.url, alt: "Floral French-tip nail art at Get Nailed", span: "row-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/p/DIUoAZzvqrl/" },
-  { src: goldfoil, alt: "Gold foil accent", span: "col-span-1", href: SALON.facebookUrl },
-  { src: manicureCare.url, alt: "Manicure care at Get Nailed", span: "col-span-1", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DIhC-wnx7Xg/" },
-  { src: pedicureSoak.url, alt: "Relaxing pedicure soak at Get Nailed", span: "col-span-2 md:col-span-1 md:row-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DIhnyO7P6Xu/" },
-  { src: spaCare.url, alt: "Spa care at Get Nailed", span: "col-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DJhnuZAPXAW/" },
+  { src: nailArt, alt: "Burgundy almond nails with polka-dot and French-tip accents at Get Nailed", span: "row-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/p/DIUoAZzvqrl/" },
+  { src: polishWall, alt: "Our wall of hundreds of nail polish colors", span: "col-span-1", href: SALON.facebookUrl },
+  { src: loungeFountain, alt: "Sunlit waiting lounge with a stone water fountain", span: "col-span-1", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DIhC-wnx7Xg/" },
+  { src: pedicureDetail, alt: "Pedicure basin with rolled towels, ready for your soak", span: "col-span-2 md:col-span-1 md:row-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DIhnyO7P6Xu/" },
+  { src: pedicureWide, alt: "Row of white pedicure chairs under crystal pendants and mirrors", span: "col-span-2", href: "https://www.instagram.com/get_nailed_beauty_spa/reel/DJhnuZAPXAW/" },
 ];
 
 const RITUAL = ["Soak", "Shape", "Ritual", "Massage"];
@@ -84,7 +85,7 @@ function Index() {
           <div className="relative mx-auto w-full max-w-md">
             <div className="absolute -inset-4 rounded-t-full border border-accent/40" />
             <img src={hero} alt="Hands with glossy aqua almond nails beside a teal petal bowl" width={1600} height={1104} fetchPriority="high" className="relative aspect-[4/5] w-full rounded-t-full object-cover" />
-            <img src={goldfoil} alt="White almond nails with gold foil accent" width={960} height={960} className="absolute -bottom-8 -left-10 h-36 w-36 rounded-full border-4 border-deep object-cover md:h-44 md:w-44" />
+            <img src={interiorCircle} alt="Pedicure chair beneath a crystal pendant and faceted mirror" width={800} height={800} className="absolute -bottom-8 -left-10 h-36 w-36 rounded-full border-4 border-deep object-cover md:h-44 md:w-44" />
           </div>
         </div>
       </section>
@@ -129,7 +130,7 @@ function Index() {
       </section>
 
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:gap-14 md:py-24" aria-labelledby="signature-heading">
-        <Reveal className="group relative"><div className="absolute -inset-2 border border-accent/50 md:-inset-4" /><div className="relative overflow-hidden rounded-md"><img src={pedicure} alt="Pedicure chairs and petal-filled basins in our teal spa room" width={1200} height={1408} loading="lazy" className="aspect-[4/5] w-full object-cover" /></div></Reveal>
+        <Reveal className="group relative"><div className="absolute -inset-2 border border-accent/50 md:-inset-4" /><div className="relative overflow-hidden rounded-md"><img src={pedicure} alt="Pedicure chairs with red cushions and tiled spa basins" width={1200} height={1600} loading="lazy" className="aspect-[4/5] w-full object-cover" /></div></Reveal>
         <div className="min-w-0">
           <p className="eyebrow text-muted-foreground">Signature ritual</p>
           <h2 id="signature-heading" className="mt-4 font-display text-3xl tracking-[0.05em] text-primary sm:text-4xl md:text-5xl">Cosmo Spa Pedicure</h2>

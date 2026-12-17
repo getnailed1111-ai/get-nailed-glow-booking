@@ -6,7 +6,7 @@ import { PEDICURE_INCLUDES, SALON } from "@/lib/site";
 import { useSiteContent } from "@/hooks/use-site-content";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
-import pedicure from "@/assets/spa-pedicure.jpg";
+import pedicure from "@/assets/real-pedicure-wide.jpg";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
@@ -36,7 +36,7 @@ function MenuPage() {
   return (
     <>
       <section className="relative isolate overflow-hidden">
-        <img src={pedicure} alt="Relaxing spa pedicure treatment" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+        <img src={pedicure} alt="Our pedicure room at Get Nailed" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
         <div className="absolute inset-0 -z-10 bg-deep/65" />
         <div className="mx-auto max-w-6xl px-5 py-14 text-primary-foreground sm:py-20">
           <p className="eyebrow">Get Nailed Beauty Spa · Parker</p>

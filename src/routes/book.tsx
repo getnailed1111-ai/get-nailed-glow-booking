@@ -15,7 +15,7 @@ import { Field, inputCls, focusFirstError } from "@/components/site/Field";
 import { StarMark } from "@/components/site/Logo";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import floralNails from "@/assets/instagram-floral-nails.jpg.asset.json";
+import bookingPhoto from "@/assets/real-pedicure-lounge.jpg";
 
 export const Route = createFileRoute("/book")({
   head: () => ({
@@ -216,7 +216,7 @@ function BookPage() {
 
       <aside className="overflow-hidden rounded-sm border border-border bg-card lg:sticky lg:top-28">
         <div className="relative h-44 overflow-hidden">
-          <img src={floralNails.url} alt="Floral French-tip nails at Get Nailed" className="h-full w-full object-cover object-center" />
+          <img src={bookingPhoto} alt="Our pedicure room with white leather chairs, crystal pendants and mirrored walls" className="h-full w-full object-cover object-center" />
         </div>
         <div className="p-6">
           <div className="flex items-center justify-between"><h2 className="font-serif text-2xl text-primary">Your appointment</h2><Sparkles className="h-5 w-5 text-primary" /></div>
